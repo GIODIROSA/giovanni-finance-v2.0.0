@@ -1,0 +1,25 @@
+# dependencias y build
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+
+# entorno (nunca commitear claves)
+.env
+.env.*
+!.env.example
+
+# Claude Code local
+.claude/settings.local.json
+
+# herramientas y notas personales (no van al repo publico)
+brains/
+scripts/
+CLAUDE.local.md
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
