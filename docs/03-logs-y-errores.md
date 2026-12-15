@@ -49,7 +49,7 @@ Un log es **un objeto JSON en una línea**, siempre con los mismos campos:
 | Flujo | Eventos |
 |---|---|
 | Sesión | `sesion.iniciada`, `sesion.cerrada`, `sesion.acceso_denegado` |
-| Período | `periodo.abierto`, `periodo.fijos_precargados` (con cantidad, sin montos) |
+| Período | `periodo.abierto`, `periodo.fijos_precargados` (con cantidad, sin montos), `periodo.cerrado`, `periodo.reabierto`, `periodo.edicion_bloqueada` (RN-12) |
 | Gastos | `gasto.creado`, `gasto.editado`, `gasto.eliminado`, `gasto.error_guardar` |
 | Ahorro | `ahorro.registrado` (con destino, sin monto) |
 | Tarjeta | `tarjeta.pago_registrado` (sin monto) |
