@@ -24,7 +24,7 @@ Quiero saber **antes de que llegue mi sueldo** cuánto me va a quedar en el bols
 | RN-01 | El sueldo llega el **día 30** de cada mes. En **febrero**, el **último día del mes** (28 o 29). Si ese día cae **sábado, domingo o feriado**, llega el **día hábil anterior**. | Validado |
 | RN-02 | El **período financiero** va de un día de pago al día anterior al siguiente pago (ej.: 30 nov → 29 dic). Todos los reportes "por mes" usan el período, no el mes calendario. | Validado |
 | RN-03 | Desde el **día 24** ya conozco el monto de casi todos los servicios y del arriendo. | Validado |
-| RN-04 | **Tarjeta de crédito: un monto por mes.** Cada mes tiene **un solo registro** con el monto a pagar, sin desglose, identificado por el mes del corte (ej.: *Noviembre: $124.777*). El corte es el **día 19** y el pago vence el **día 5 del mes siguiente**. El monto **se resta del sueldo que llega ese mismo mes** (es decir, del período que empieza ese día de pago). Cada registro queda como un **hito mensual** para ver el historial. La app no calcula ciclos ni compras pendientes, y las compras con tarjeta **no** se ingresan una por una como gastos (se contarían dos veces). | Validado 2026-12-02 |
+| RN-04 | **Tarjeta de crédito: un monto por mes.** Cada mes tiene **un solo registro** con el monto a pagar, sin desglose, identificado por el mes del corte (ej.: *Noviembre: $130.000*). El corte es el **día 19** y el pago vence el **día 5 del mes siguiente**. El monto **se resta del sueldo que llega ese mismo mes** (es decir, del período que empieza ese día de pago). Cada registro queda como un **hito mensual** para ver el historial. La app no calcula ciclos ni compras pendientes, y las compras con tarjeta **no** se ingresan una por una como gastos (se contarían dos veces). | Validado 2026-12-02 |
 | RN-05 | **Disponible proyectado** = sueldo − gastos del período − pago de tarjeta − ahorro del período (inversión + APV). | Validado |
 | RN-06 | Un gasto es **fijo** si su monto se repite igual todos los períodos (conectividad, suscripciones) y **variable** si cambia (vivienda, servicios de consumo, comida, salidas). **Vivienda** es variable porque se reajusta cada 3 meses según la UF: se ingresa a mano cada período (ver P-06). Un fijo también se puede editar si un período sube el precio. | Actualizado 2026-12-15 |
 | RN-07 | Montos en **pesos chilenos, enteros** (sin decimales). Fechas en **hora de Chile** (America/Santiago). | Validado |
@@ -107,7 +107,7 @@ Como usuario, quiero indicar cuánto ahorro este período y cuánto va a inversi
 
 ### HU-10 · Registrar la tarjeta del mes
 Como usuario, quiero ingresar a mano el monto a pagar de mi tarjeta de cada mes (el banco lo informa después del corte del 19), para que se reste de mi sueldo y quede como hito del mes.
-- **Dado** el mes de noviembre 2026, **cuando** ingreso $124.777, **entonces** se resta del sueldo del 30-11-2026 (período 30-11 → 29-12) y queda registrado como *Noviembre 2026: $124.777*.
+- **Dado** el mes de noviembre 2026, **cuando** ingreso $130.000, **entonces** se resta del sueldo del 30-11-2026 (período 30-11 → 29-12) y queda registrado como *Noviembre 2026: $130.000*.
 - La pantalla muestra el corte (19 de ese mes) y el vencimiento (5 del mes siguiente).
 - Un solo registro por mes; si ya existe, se edita en vez de crear otro.
 - El monto es un entero ≥ 0. Si el mes no tiene registro, vale $0 y la pantalla muestra "Tarjeta de <mes>: pendiente de ingresar".

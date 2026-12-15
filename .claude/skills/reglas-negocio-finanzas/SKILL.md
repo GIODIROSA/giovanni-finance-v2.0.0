@@ -24,7 +24,7 @@ Fuente oficial: `docs/01-requerimientos.md`. Si algo aquí contradice ese docume
 - Casos: U-10 a U-13.
 
 ## RN-04 · Tarjeta por mes · `tarjetaDelMes(anio, mes)`, `periodoQueDescuentaTarjeta(anio, mes)`
-- Tabla `pagos_tarjeta`: **un registro por mes**, monto total sin desglose, ingresado a mano (ej.: noviembre 2026 = 124.777).
+- Tabla `pagos_tarjeta`: **un registro por mes**, monto total sin desglose, ingresado a mano (ej.: noviembre 2026 = 130.000).
 - Corte: día 19 del mes. Vencimiento: día 5 del mes siguiente (solo informativos, no se calculan ciclos).
 - El monto se resta del **sueldo de ese mismo mes**: período que empieza en `fechaDePago(anio, mes)`.
   - Nov 2026 → período que empieza 30-11-2026. Ene 2027 → período que empieza vie 29-01-2027.

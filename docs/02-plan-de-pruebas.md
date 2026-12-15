@@ -69,15 +69,15 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 ### RN-04 · Tarjeta por mes · `tarjetaDelMes(anio, mes)` y `periodoQueDescuentaTarjeta(anio, mes)`
 | ID | Caso | Esperado |
 |---|---|---|
-| U-20 | Noviembre 2026: 124.777 | se resta del período que empieza el **30-11-2026**; corte 19-11-2026; vence 05-12-2026 |
+| U-20 | Noviembre 2026: 130.000 | se resta del período que empieza el **30-11-2026**; corte 19-11-2026; vence 05-12-2026 |
 | U-21 | Enero 2027: 90.000 | se resta del período que empieza el **vie 29-01-2027** (el 30 cae sábado) |
 | U-22 | Mes sin registro | vale 0 y `pendienteDeIngresar = true` |
 | U-23 | Ingreso −5.000 | error de validación |
-| U-24 | Ingreso 124.777,5 | error: solo enteros (RN-07) |
+| U-24 | Ingreso 130.000,5 | error: solo enteros (RN-07) |
 | U-26 | Ingreso 0 | se acepta (mes sin deuda) |
 | U-27 | Ya existe noviembre e ingreso otro monto para noviembre | se **edita** el registro; nunca hay dos para el mismo mes |
 | U-28 | Historial con octubre, noviembre y diciembre | lista ordenada del más reciente al más antiguo, un hito por mes |
-| U-29 | Registro tarjeta de noviembre 124.777 | **no** se crea en la lista de gastos (no se cuenta dos veces), pero **sí** suma en el total gastado del mes y aparece como categoría en el gráfico (P-10, HU-03, HU-05) |
+| U-29 | Registro tarjeta de noviembre 130.000 | **no** se crea en la lista de gastos (no se cuenta dos veces), pero **sí** suma en el total gastado del mes y aparece como categoría en el gráfico (P-10, HU-03, HU-05) |
 
 ### RN-02 · Asignación de un gasto al período · `periodoDeGasto(fechaHora)`
 | ID | Caso | Esperado |
