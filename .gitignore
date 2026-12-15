@@ -19,7 +19,13 @@ brains/
 scripts/
 CLAUDE.local.md
 
+# referencias de diseño de terceros (derechos de autor)
+design/referencias/
+
 # sistema
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Sesión de pruebas E2E (storageState)
+tests/e2e/.auth/
