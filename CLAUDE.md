@@ -60,3 +60,4 @@ design/              # línea gráfica: tokens, componentes, mockups
 - `logging-y-errores`: logs, errores y respuestas HTTP
 - `linea-grafica`: tokens y componentes de `design/`; leer antes de tocar cualquier pantalla
 - `commits-atomicos`: commits chicos de un solo propósito, formato de mensaje, ramas y PR; usar antes de cada commit
+- `revision-codigo`: revisa redundancia, llamadas dobles y buenas prácticas; solo informa, corrige con autorización
