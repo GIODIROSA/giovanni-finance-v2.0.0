@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es-CL" data-theme="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giovanni Finance v2 · Kit UI</title>
+<!-- Solo para esta vista previa. En la app la fuente se carga con next/font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   TOKENS: copia fiel de design/tokens.md. Único lugar con valores sueltos.
+   Si cambias un valor aquí, cámbialo en tokens.md (y luego en app/globals.css).
+   ===================================================================== */
+:root {
+  --fuente-base: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --texto-xs: 12px; --texto-sm: 14px; --texto-base: 16px; --texto-lg: 18px;
+  --texto-xl: 20px; --texto-2xl: 24px; --texto-3xl: 32px; --texto-monto: 40px;
+  --peso-normal: 400; --peso-medio: 600; --peso-fuerte: 700;
+  --espacio-1: 4px; --espacio-2: 8px; --espacio-3: 12px; --espacio-4: 16px;
+  --espacio-5: 24px; --espacio-6: 32px; --espacio-7: 48px; --espacio-8: 64px;
+  --radio-sm: 8px; --radio-md: 12px; --radio-lg: 16px; --radio-pill: 999px;
+  --alto-control: 40px; --alto-control-sm: 32px;
+  --ancho-contenido: 1120px;
+  --ancho-modal: 420px;
+  --ancho-panel: 320px;
+  --animacion-panel: 200ms ease;
+  --tinte-aviso: 14%;
+  --transicion: 150ms ease;
+  --desplazamiento-hover: -2px;
+  --foco-anillo: 0 0 0 2px var(--color-fondo), 0 0 0 4px var(--color-foco);
+
+  /* Paleta base (mockups/colors-web-finance-giodirosa-v2.0.0.jpg) */
+  --paleta-naranja: #F96C30; --paleta-granate: #6D0101; --paleta-celeste: #C1D6FF;
+  --paleta-rosa: #FFD5FB; --paleta-durazno: #FFE1D4; --paleta-mostaza: #C18D17;
+}
+:root[data-theme="oscuro"] {
+  color-scheme: dark;
+  --color-fondo: #0A0E1A; --color-superficie: #0E1424; --color-superficie-2: #151C30;
+  --color-borde: #2A3350; --color-borde-control: #5B6685;
+  --color-texto: #E8ECF5; --color-texto-suave: #9AA3B8;
+  --color-primario: #F96C30; --color-primario-hover: #FF8550; --color-primario-texto: #0A0E1A;
+  --color-enlace: #F96C30; --color-foco: #C1D6FF;
+  --color-positivo: #5BD69A; --color-negativo: #FF7A7A;
+  --color-negativo-fondo: #6D0101; --color-negativo-fondo-texto: #FFD5FB;
+  --color-por-confirmar: #C1D6FF; --color-pendiente: #FFE1D4; --color-alerta: #C18D17;
+  --color-info: #C1D6FF; --color-overlay: rgb(0 0 0 / 0.6);
+  --grafico-1: #F96C30; --grafico-2: #C1D6FF; --grafico-3: #C18D17; --grafico-4: #FFD5FB; --grafico-5: #FFE1D4;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.4); --sombra-2: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+:root[data-theme="claro"] {
+  color-scheme: light;
+  --color-fondo: #F7F8FB; --color-superficie: #FFFFFF; --color-superficie-2: #EEF1F7;
+  --color-borde: #E2E6EF; --color-borde-control: #7C859C;
+  --color-texto: #0A0E1A; --color-texto-suave: #4B5570;
+  --color-primario: #F96C30; --color-primario-hover: #E85A1F; --color-primario-texto: #0A0E1A;
+  --color-enlace: #B8460F; --color-foco: #2F5BB7;
+  --color-positivo: #1E7F4F; --color-negativo: #6D0101;
+  --color-negativo-fondo: #FFD5FB; --color-negativo-fondo-texto: #6D0101;
+  --color-por-confirmar: #2F5BB7; --color-pendiente: #9A4A1C; --color-alerta: #8A6410;
+  --color-info: #2F5BB7; --color-overlay: rgb(10 14 26 / 0.4);
+  --grafico-1: #D9541B; --grafico-2: #4A78D6; --grafico-3: #A87A12; --grafico-4: #B8459F; --grafico-5: #C9785A;
+  --sombra-1: 0 1px 2px rgb(10 14 26 / 0.08); --sombra-2: 0 8px 24px rgb(10 14 26 / 0.12);
+}
+
+/* =====================================================================
+   COMPONENTES: desde aquí solo var(--token).
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--color-fondo); }
+body {
+  margin: 0; font-family: var(--fuente-base); font-size: var(--texto-base);
+  font-weight: var(--peso-normal); line-height: 1.5;
+  background: var(--color-fondo); color: var(--color-texto);
+  transition: background-color var(--transicion), color var(--transicion);
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: var(--peso-fuerte); }
+p { margin: 0; }
+a { color: var(--color-enlace); }
+:focus-visible { outline: none; box-shadow: var(--foco-anillo); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icono { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icono-sm { width: 16px; height: 16px; }
+
+/* Barra superior */
+.barra { position: sticky; top: 0; z-index: 10; background: var(--color-superficie); border-bottom: 1px solid var(--color-borde); }
+.barra-int { max-width: var(--ancho-contenido); margin: 0 auto; padding: var(--espacio-3) var(--espacio-5); display: flex; align-items: center; gap: var(--espacio-3); }
+.marca { display: flex; align-items: center; gap: var(--espacio-2); font-weight: var(--peso-fuerte); font-size: var(--texto-lg); }
+.marca-logo { width: var(--alto-control-sm); height: var(--alto-control-sm); border-radius: var(--radio-sm); background: var(--color-primario); color: var(--color-primario-texto); display: grid; place-items: center; font-size: var(--texto-sm); }
+.barra nav { margin-left: auto; display: flex; gap: var(--espacio-1); min-width: 0; }
+@media (max-width: 960px) { .barra nav { display: none; } .switch-tema { margin-left: auto; } }
+.barra nav a { color: var(--color-texto-suave); text-decoration: none; font-size: var(--texto-sm); font-weight: var(--peso-medio); padding: var(--espacio-2) var(--espacio-3); border-radius: var(--radio-sm); }
+.barra nav a:hover { color: var(--color-texto); background: var(--color-superficie-2); }
+
+/* Switch de tema */
+.switch-tema { height: var(--alto-control); width: var(--alto-control); border-radius: var(--radio-pill); background: var(--color-superficie-2); border: 1px solid var(--color-borde-control); color: var(--color-texto); display: grid; place-items: center; cursor: pointer; transition: background-color var(--transicion); }
+.switch-tema:hover { background: var(--color-borde); }
+
+/* Navegación: botón de menú + panel lateral (≤ 960 px) */
+.boton-menu { display: none; }
+@media (max-width: 960px) { .boton-menu { display: inline-flex; } }
+.panel { background: var(--color-superficie); color: var(--color-texto); padding: var(--espacio-4); }
+.panel-nav { margin: 0 auto 0 0; height: 100dvh; max-height: 100dvh; width: min(var(--ancho-panel), 85vw); border: 0; border-right: 1px solid var(--color-borde); border-radius: 0 var(--radio-lg) var(--radio-lg) 0; box-shadow: var(--sombra-2); overflow-y: auto; }
+.panel-nav::backdrop { background: var(--color-overlay); }
+.panel-nav[open] { animation: entrar-panel var(--animacion-panel); }
+@keyframes entrar-panel { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .panel-nav[open] { animation: none; } }
+.panel-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-3); margin-bottom: var(--espacio-4); }
+.panel-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-1); }
+.panel-lista a { display: flex; align-items: center; gap: var(--espacio-3); min-height: var(--alto-control); padding: 0 var(--espacio-3); border-radius: var(--radio-sm); color: var(--color-texto-suave); text-decoration: none; font-weight: var(--peso-medio); transition: background-color var(--transicion), color var(--transicion); }
+.panel-lista a:hover { background: var(--color-superficie-2); color: var(--color-texto); }
+.panel-lista a[aria-current="page"] { background: var(--color-superficie-2); color: var(--color-texto); box-shadow: inset 3px 0 0 var(--color-primario); }
+.panel-sep { border: 0; border-top: 1px solid var(--color-borde); margin: var(--espacio-3) 0; }
+.panel-estatico { width: 100%; max-width: var(--ancho-panel); border: 1px solid var(--color-borde); border-radius: var(--radio-lg); box-shadow: var(--sombra-1); }
+[data-theme="oscuro"] .ico-luna, [data-theme="claro"] .ico-sol { display: none; }
+
+/* Layout */
+main { max-width: var(--ancho-contenido); margin: 0 auto; padding: var(--espacio-7) var(--espacio-5) var(--espacio-8); }
+.portada { margin-bottom: var(--espacio-7); }
+.portada h1 { font-size: var(--texto-3xl); }
+.portada p { color: var(--color-texto-suave); margin-top: var(--espacio-2); max-width: 70ch; }
+section { margin-bottom: var(--espacio-8); scroll-margin-top: var(--espacio-8); }
+.sec-tit { font-size: var(--texto-2xl); }
+.sec-sub { color: var(--color-texto-suave); font-size: var(--texto-sm); margin: var(--espacio-1) 0 var(--espacio-5); }
+.sec-sub code, .nota code, .token { font-size: var(--texto-xs); background: var(--color-superficie-2); border-radius: var(--espacio-1); padding: 0 var(--espacio-1); }
+.grid { display: grid; gap: var(--espacio-4); }
+.g-2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.g-3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.g-6 { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-3); }
+.nota { font-size: var(--texto-xs); color: var(--color-texto-suave); margin-top: var(--espacio-3); }
+
+/* Tarjeta */
+.tarjeta { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio-md); box-shadow: var(--sombra-1); padding: var(--espacio-5); transition: background-color var(--transicion), border-color var(--transicion), box-shadow var(--transicion), transform var(--transicion); }
+.tarjeta-tit { font-size: var(--texto-lg); font-weight: var(--peso-fuerte); margin-bottom: var(--espacio-4); }
+
+/* Muestras de color */
+.muestra { display: flex; flex-direction: column; gap: var(--espacio-2); }
+.muestra-color { height: var(--espacio-8); border-radius: var(--radio-sm); border: 1px solid var(--color-borde); transition: transform var(--transicion); }
+.muestra-nom { font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.muestra-val { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+
+/* Tipografía */
+.tipo-fila { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: var(--espacio-4); align-items: baseline; padding: var(--espacio-3) 0; border-bottom: 1px solid var(--color-borde); }
+.tipo-fila:last-child { border-bottom: 0; }
+.tipo-tok { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+
+/* Monto */
+.monto { font-variant-numeric: tabular-nums; font-weight: var(--peso-fuerte); white-space: nowrap; }
+.monto-xl { font-size: var(--texto-xl); }
+.monto-hero { font-size: var(--texto-monto); line-height: 1.1; }
+.monto.negativo { color: var(--color-negativo); }
+.monto.positivo { color: var(--color-positivo); }
+.monto.por-confirmar { color: var(--color-por-confirmar); }
+
+/* Etiqueta (chip de estado) */
+.etiqueta { display: inline-flex; align-items: center; gap: var(--espacio-1); font-size: var(--texto-xs); font-weight: var(--peso-medio); padding: var(--espacio-1) var(--espacio-2); border-radius: var(--radio-pill); background: var(--color-superficie-2); color: var(--color-texto-suave); }
+.etiqueta.por-confirmar { color: var(--color-por-confirmar); }
+.etiqueta.cerrado { color: var(--color-texto-suave); }
+.etiqueta.negativo { color: var(--color-negativo); }
+
+/* Tarjeta de resumen (HU-03) */
+.resumen { display: flex; flex-direction: column; gap: var(--espacio-2); }
+.resumen-cab { display: flex; align-items: center; gap: var(--espacio-2); color: var(--color-texto-suave); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.resumen-ico { width: var(--alto-control-sm); height: var(--alto-control-sm); border-radius: var(--radio-sm); background: var(--color-superficie-2); color: var(--color-primario); display: grid; place-items: center; transition: background-color var(--transicion), color var(--transicion); }
+.resumen-det { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.hero { display: grid; grid-template-columns: 1fr auto; gap: var(--espacio-5); align-items: end; margin-bottom: var(--espacio-4); }
+.hero .resumen-cab { font-size: var(--texto-base); }
+.hero-faltante { display: flex; align-items: center; gap: var(--espacio-2); color: var(--color-negativo); font-weight: var(--peso-medio); font-size: var(--texto-sm); }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--espacio-2); height: var(--alto-control); padding: 0 var(--espacio-4); border-radius: var(--radio-sm); font: inherit; font-size: var(--texto-sm); font-weight: var(--peso-medio); border: 1px solid transparent; background: transparent; color: var(--color-texto); cursor: pointer; white-space: nowrap; flex: none; width: max-content; max-width: 100%; transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion); }
+.btn-sm { height: var(--alto-control-sm); padding: 0 var(--espacio-3); font-size: var(--texto-xs); }
+.btn-primario { background: var(--color-primario); color: var(--color-primario-texto); }
+.btn-primario:hover { background: var(--color-primario-hover); }
+.btn-secundario { border-color: var(--color-borde-control); }
+.btn-secundario:hover { background: var(--color-superficie-2); }
+.btn-fantasma { color: var(--color-texto-suave); }
+.btn-fantasma:hover { color: var(--color-texto); }
+.btn-peligro { color: var(--color-negativo); border-color: var(--color-negativo); }
+.btn-peligro:hover { background: var(--color-superficie-2); }
+.btn-icono { width: var(--alto-control); padding: 0; border-color: var(--color-borde-control); }
+.btn-icono:hover { background: var(--color-superficie-2); }
+.btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.btn.forzar-hover.btn-primario { background: var(--color-primario-hover); }
+.btn.forzar-foco { box-shadow: var(--foco-anillo); }
+.spinner { width: 16px; height: 16px; border-radius: var(--radio-pill); border: 2px solid currentColor; border-right-color: transparent; animation: girar 0.8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.estados { display: grid; gap: var(--espacio-4); }
+.estados-cab, .estado-fila { display: grid; grid-template-columns: 110px repeat(5, minmax(0, 1fr)); gap: var(--espacio-3); align-items: center; }
+.estados-cab span, .estado-cap { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.estado-var { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.estado-celdas { display: contents; }
+.estado-celda { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espacio-1); min-width: 0; }
+.estado-cap { display: none; }
+@media (max-width: 1180px) {
+  .estados-cab { display: none; }
+  .estado-fila { display: block; }
+  .estado-var { display: block; margin-bottom: var(--espacio-2); font-size: var(--texto-sm); font-weight: var(--peso-medio); color: var(--color-texto); }
+  .estado-celdas { display: flex; flex-wrap: wrap; gap: var(--espacio-4); }
+  .estado-cap { display: block; }
+}
+
+/* Formularios */
+.form { display: grid; gap: var(--espacio-4); }
+.campo { display: grid; gap: var(--espacio-1); }
+.campo label, .campo legend { font-size: var(--texto-sm); font-weight: var(--peso-medio); padding: 0; }
+.req { color: var(--color-negativo); }
+.input, .select { height: var(--alto-control); width: 100%; padding: 0 var(--espacio-3); border-radius: var(--radio-sm); border: 1px solid var(--color-borde-control); background: var(--color-superficie-2); color: var(--color-texto); font: inherit; transition: border-color var(--transicion); }
+.input::placeholder { color: var(--color-texto-suave); }
+.input:focus-visible, .select:focus-visible, .input.forzar-foco { border-color: var(--color-foco); box-shadow: var(--foco-anillo); }
+.input[aria-invalid="true"] { border-color: var(--color-negativo); }
+.input-monto { position: relative; }
+.input-monto .input { padding-left: var(--espacio-6); font-variant-numeric: tabular-nums; }
+.input-monto::before { content: "$"; position: absolute; left: var(--espacio-3); top: 50%; transform: translateY(-50%); color: var(--color-texto-suave); }
+.ayuda { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.error { font-size: var(--texto-xs); color: var(--color-negativo); display: flex; gap: var(--espacio-1); align-items: center; }
+fieldset { border: 0; margin: 0; padding: 0; }
+.segmentado { display: inline-flex; padding: var(--espacio-1); gap: var(--espacio-1); background: var(--color-superficie-2); border: 1px solid var(--color-borde-control); border-radius: var(--radio-sm); }
+.segmentado label { position: relative; }
+.segmentado input { position: absolute; opacity: 0; inset: 0; }
+.segmentado span { display: block; padding: var(--espacio-1) var(--espacio-4); border-radius: var(--espacio-1); font-size: var(--texto-sm); font-weight: var(--peso-medio); color: var(--color-texto-suave); cursor: pointer; }
+.segmentado input:checked + span { background: var(--color-superficie); color: var(--color-texto); box-shadow: var(--sombra-1); }
+.segmentado input:focus-visible + span { box-shadow: var(--foco-anillo); }
+.check { display: flex; align-items: center; gap: var(--espacio-2); font-size: var(--texto-sm); }
+.check input { width: 18px; height: 18px; accent-color: var(--color-primario); }
+.form-acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--espacio-3); padding-top: var(--espacio-2); }
+
+/* Fila de gasto */
+.lista { display: grid; }
+.gasto { display: grid; grid-template-columns: auto 1fr auto auto; gap: var(--espacio-3); align-items: center; padding: var(--espacio-3) var(--espacio-2); margin-inline: calc(var(--espacio-2) * -1); border-radius: var(--radio-sm); transition: background-color var(--transicion); border-bottom: 1px solid var(--color-borde); }
+.gasto:last-child { border-bottom: 0; }
+.gasto-ico { width: var(--alto-control); height: var(--alto-control); border-radius: var(--radio-sm); background: var(--color-superficie-2); display: grid; place-items: center; color: var(--color-texto-suave); }
+.gasto > div { min-width: 0; }
+.gasto-nom { font-weight: var(--peso-medio); overflow-wrap: break-word; }
+.gasto-meta { font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.gasto.por-confirmar { border-left: 3px solid var(--color-por-confirmar); padding-left: var(--espacio-3); border-radius: 0 var(--radio-sm) var(--radio-sm) 0; }
+
+/* Avisos */
+.aviso { --tono: var(--color-info); display: flex; flex-wrap: wrap; gap: var(--espacio-3); align-items: flex-start; padding: var(--espacio-4); border-radius: var(--radio-md); border: 1px solid color-mix(in srgb, var(--tono) 45%, var(--color-borde)); background: color-mix(in srgb, var(--tono) var(--tinte-aviso), var(--color-superficie)); }
+.aviso-ico { width: var(--alto-control-sm); height: var(--alto-control-sm); border-radius: var(--radio-sm); display: grid; place-items: center; color: var(--tono); background: var(--color-superficie); flex: none; }
+.aviso-cuerpo { flex: 1 1 200px; min-width: 0; }
+.aviso-tit, .aviso-txt { overflow-wrap: break-word; }
+.aviso-tit { font-weight: var(--peso-medio); font-size: var(--texto-sm); }
+.aviso-txt { font-size: var(--texto-sm); color: var(--color-texto-suave); margin-top: var(--espacio-1); }
+.aviso-acc { margin-left: auto; align-self: center; }
+.aviso.exito { --tono: var(--color-positivo); }
+.aviso.pendiente { --tono: var(--color-pendiente); }
+.aviso.alerta { --tono: var(--color-alerta); }
+.aviso.info { --tono: var(--color-info); }
+.aviso.error { background: var(--color-negativo-fondo); border-color: var(--color-negativo-fondo); color: var(--color-negativo-fondo-texto); }
+.aviso.error .aviso-txt { color: var(--color-negativo-fondo-texto); }
+.aviso.error .aviso-ico { color: var(--color-negativo-fondo); background: var(--color-negativo-fondo-texto); }
+
+/* Modal */
+.modal { width: min(var(--ancho-modal), calc(100vw - var(--espacio-6))); padding: var(--espacio-5); border: 1px solid var(--color-borde); border-radius: var(--radio-lg); background: var(--color-superficie); color: var(--color-texto); box-shadow: var(--sombra-2); }
+.modal::backdrop { background: var(--color-overlay); }
+.modal-ico { width: var(--espacio-7); height: var(--espacio-7); border-radius: var(--radio-md); background: var(--color-superficie-2); color: var(--color-alerta); display: grid; place-items: center; margin-bottom: var(--espacio-4); }
+.modal h3 { font-size: var(--texto-lg); }
+.modal p { color: var(--color-texto-suave); font-size: var(--texto-sm); margin-top: var(--espacio-2); }
+.modal .form-acciones { margin-top: var(--espacio-5); }
+.modal-estatico { position: relative; display: block; margin: 0 auto; width: 100%; max-width: var(--ancho-modal); }
+.fondo-overlay { background: var(--color-overlay); padding: var(--espacio-6); }
+
+/* Gráfico */
+.barras { display: grid; gap: var(--espacio-3); }
+.barra-fila { transition: opacity var(--transicion); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--espacio-1) var(--espacio-3); align-items: center; font-size: var(--texto-sm); }
+.barra-fila .barra-pista { grid-column: 1 / -1; grid-row: 2; }
+.barra-pista { height: var(--espacio-3); border-radius: var(--radio-pill); background: var(--color-superficie-2); overflow: hidden; }
+.barra-valor { height: 100%; border-radius: var(--radio-pill); }
+.leyenda { display: flex; align-items: center; gap: var(--espacio-2); }
+.punto { width: var(--espacio-3); height: var(--espacio-3); border-radius: var(--espacio-1); flex: none; }
+.barra-fila .monto { text-align: right; }
+.desglose > summary { list-style: none; cursor: pointer; border-radius: var(--radio-sm); }
+.desglose > summary::-webkit-details-marker { display: none; }
+.desglose > summary:focus-visible { box-shadow: var(--foco-anillo); }
+.chevron { color: var(--color-texto-suave); transition: transform var(--transicion); }
+.desglose[open] .chevron { transform: rotate(180deg); }
+.desglose-lista { list-style: none; margin: var(--espacio-2) 0 0; padding: 0 0 0 var(--espacio-5); display: grid; gap: var(--espacio-1); font-size: var(--texto-sm); color: var(--color-texto-suave); }
+.desglose-lista li { display: flex; justify-content: space-between; gap: var(--espacio-3); }
+.desglose-lista .monto { color: var(--color-texto); font-weight: var(--peso-medio); }
+.total-form { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espacio-3); padding-top: var(--espacio-3); border-top: 1px solid var(--color-borde); font-size: var(--texto-sm); font-weight: var(--peso-medio); }
+.columnas { display: flex; align-items: flex-end; gap: var(--espacio-3); height: 160px; padding-top: var(--espacio-4); border-bottom: 1px solid var(--color-borde); }
+.columna { flex: 1; min-width: 0; position: relative; border-radius: var(--espacio-1); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--espacio-1); height: 100%; }
+.columna-b { width: 100%; max-width: var(--espacio-7); border-radius: var(--espacio-1) var(--espacio-1) 0 0; background: var(--grafico-5); transition: filter var(--transicion); }
+.columna-val { font-size: var(--texto-xs); font-weight: var(--peso-medio); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-texto); background: var(--color-superficie-2); border: 1px solid var(--color-borde); border-radius: var(--radio-sm); padding: 0 var(--espacio-1); opacity: 0; transition: opacity var(--transicion); position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--alto-barra) + var(--espacio-1)); pointer-events: none; z-index: 1; }
+.columna:focus-visible .columna-val, .columna:focus .columna-val { opacity: 1; }
+.columna:focus { outline: none; }
+.columna:first-child .columna-val { left: 0; transform: none; }
+.columna:last-child .columna-val { left: auto; right: 0; transform: none; }
+.columna:focus-visible { box-shadow: var(--foco-anillo); }
+.columna-b.sin-dato { background: transparent; border: 1px dashed var(--color-borde-control); border-bottom: 0; }
+.columnas-et { display: flex; gap: var(--espacio-3); }
+.columnas-et span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; font-size: var(--texto-xs); color: var(--color-texto-suave); padding-top: var(--espacio-2); }
+
+/* Escalas */
+.escala { display: flex; align-items: center; gap: var(--espacio-3); font-size: var(--texto-xs); color: var(--color-texto-suave); }
+.escala-b { height: var(--espacio-3); background: var(--color-primario); border-radius: 2px; }
+.radio-m { width: var(--espacio-8); height: var(--espacio-8); background: var(--color-superficie-2); border: 1px solid var(--color-borde-control); }
+.sombra-m { width: 120px; height: var(--espacio-8); background: var(--color-superficie); border-radius: var(--radio-md); }
+
+/* Íconos */
+.iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(88px, 100%), 1fr)); gap: var(--espacio-3); }
+.icono-celda { transition: background-color var(--transicion), color var(--transicion); display: flex; flex-direction: column; align-items: center; gap: var(--espacio-2); padding: var(--espacio-3); border-radius: var(--radio-sm); background: var(--color-superficie-2); font-size: var(--texto-xs); color: var(--color-texto-suave); text-align: center; }
+.icono-celda .icono { color: var(--color-texto); }
+
+/* Hover: solo con mouse. Con "reducir movimiento" cambia color pero no se mueve. */
+@media (hover: hover) {
+  .tarjeta.resumen:hover { border-color: var(--color-borde-control); box-shadow: var(--sombra-2); transform: translateY(var(--desplazamiento-hover)); }
+  .tarjeta.resumen:hover .resumen-ico { background: var(--color-primario); color: var(--color-primario-texto); }
+  .gasto:hover { background: var(--color-superficie-2); }
+  .gasto:hover .gasto-ico { color: var(--color-texto); }
+  .barras:hover .barra-fila:not(:hover) { opacity: 0.5; }
+  .columnas:hover .columna:not(:hover) .columna-b { filter: saturate(0.4) brightness(0.7); }
+  .columna:hover .columna-val { opacity: 1; }
+  .icono-celda:hover { background: var(--color-borde); color: var(--color-texto); }
+  .muestra:hover .muestra-color { transform: translateY(var(--desplazamiento-hover)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta.resumen:hover, .muestra:hover .muestra-color { transform: none; }
+}
+
+@media (max-width: 640px) {
+  .barra-int { padding: var(--espacio-3) var(--espacio-4); }
+  main { padding: var(--espacio-6) var(--espacio-4) var(--espacio-7); }
+  .tarjeta { padding: var(--espacio-4); }
+  .fondo-overlay { padding: var(--espacio-4) var(--espacio-3); }
+  .monto-hero { font-size: var(--texto-3xl); }
+  .gasto { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--espacio-1); }
+  .gasto > .monto { grid-column: 3; grid-row: 1; }
+  .gasto > :nth-child(3) { grid-column: 2 / 4; grid-row: 2; justify-self: start; }
+  .gasto > :nth-child(3):empty { display: none; }
+  .gasto-ico { grid-row: 1 / 3; align-self: start; }
+  .hero { grid-template-columns: 1fr; }
+  .hero > .etiqueta { justify-self: start; }
+  .tipo-fila { grid-template-columns: 1fr; gap: var(--espacio-1); }
+}
+</style>
+<script>
+  // Tema inicial: cookie "tema" > preferencia del sistema. (En la app lo hace el servidor.)
+  (function () {
+    var m = document.cookie.match(/(?:^|; )tema=(oscuro|claro)/);
+    var t = m ? m[1] : (matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'oscuro');
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+
+<!-- Sprite de íconos (trazo lineal 24×24, estilo Lucide). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-billetera" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 8h-5a3 3 0 0 0 0 6h5z"/></symbol>
+  <symbol id="i-carro" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></symbol>
+  <symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-hucha" viewBox="0 0 24 24"><path d="M19 9c1.5 0 2 1 2 2v2h-2c-.6 1.5-1.6 2.6-3 3.3V20h-3v-2H10v2H7v-3.2C5 15.6 4 13.8 4 12c0-3.9 3.6-6 8-6 2.5 0 4.5.8 5.8 2"/><path d="M16 11h.01M2 9.5c0 1 .8 1.5 2 1.5"/></symbol>
+  <symbol id="i-tendencia" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-objetivo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><path d="M12 20h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="i-cubiertos" viewBox="0 0 24 24"><path d="M3 2v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></symbol>
+  <symbol id="i-huella" viewBox="0 0 24 24"><circle cx="5" cy="10" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M12 12c-3 0-5 3-5 5.5 0 1.9 1.6 2.5 3 2.5.9 0 1.4-.5 2-.5s1.1.5 2 .5c1.4 0 3-.6 3-2.5C17 15 15 12 12 12z"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-candado-abierto" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-basura" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-x-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-flecha-abajo" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+</svg>
+
+<header class="barra">
+  <div class="barra-int">
+    <button class="btn btn-icono boton-menu" type="button" id="abrir-menu" aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="marca"><span class="marca-logo" aria-hidden="true">GF</span> Giovanni Finance</div>
+    <nav aria-label="Secciones del kit">
+      <a href="#color">Color</a><a href="#tipografia">Tipografía</a><a href="#resumen">Resumen</a>
+      <a href="#botones">Botones</a><a href="#formularios">Formularios</a><a href="#avisos">Avisos</a><a href="#graficos">Gráficos</a>
+    </nav>
+    <button class="switch-tema" type="button" id="switch-tema" aria-label="Cambiar a tema claro">
+      <svg class="icono ico-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+      <svg class="icono ico-luna" aria-hidden="true"><use href="#i-luna"/></svg>
+    </button>
+  </div>
+</header>
+
+<dialog class="panel panel-nav" id="menu" aria-label="Menú">
+  <div class="panel-cab">
+    <div class="marca"><span class="marca-logo" aria-hidden="true">GF</span> Giovanni Finance</div>
+    <button class="btn btn-icono" type="button" id="cerrar-menu" aria-label="Cerrar menú"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav aria-label="Secciones del kit"><ul class="panel-lista"><li><a href="#color"><svg class="icono" aria-hidden="true"><use href="#i-objetivo"/></svg>Color</a></li><li><a href="#tipografia"><svg class="icono" aria-hidden="true"><use href="#i-lapiz"/></svg>Tipografía</a></li><li><a href="#resumen"><svg class="icono" aria-hidden="true"><use href="#i-billetera"/></svg>Resumen</a></li><li><a href="#botones"><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>Botones</a></li><li><a href="#formularios"><svg class="icono" aria-hidden="true"><use href="#i-calendario"/></svg>Formularios</a></li><li><a href="#avisos"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg>Avisos</a></li><li><a href="#navegacion"><svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg>Navegación</a></li><li><a href="#graficos"><svg class="icono" aria-hidden="true"><use href="#i-grafico"/></svg>Gráficos</a></li><li><a href="#iconos"><svg class="icono" aria-hidden="true"><use href="#i-check-circulo"/></svg>Íconos</a></li></ul></nav>
+</dialog>
+
+<main>
+  <div class="portada">
+    <h1>Kit UI · Giovanni Finance v2</h1>
+    <p>Vista previa de la línea gráfica, construida solo con los tokens de <code class="token">design/tokens.md</code>. Usa el botón de la barra para cambiar entre tema oscuro y claro. Todos los montos son de ejemplo (HU-03). La estructura toma como referencia el kit de <code class="token">design/referencias/kit-ui/</code>; los colores, la tipografía y el estilo son propios.</p>
+  </div>
+
+  <!-- ============ COLOR ============ -->
+  <section id="color" aria-labelledby="t-color">
+    <h2 class="sec-tit" id="t-color">Color</h2>
+    <p class="sec-sub">Paleta base propia. El acento es el naranja. Los colores de estado siempre van con texto o ícono.</p>
+
+    <h3 class="tarjeta-tit">Paleta base</h3>
+    <div class="grid g-6">
+      <div class="muestra"><div class="muestra-color" style="background:var(--paleta-naranja)"></div><span class="muestra-nom">Naranja</span><span class="muestra-val">#F96C30 · acento</span></div>
+      <div class="muestra"><div class="muestra-color" style="background:var(--paleta-granate)"></div><span class="muestra-nom">Granate</span><span class="muestra-val">#6D0101</span></div>
+      <div class="muestra"><div class="muestra-color" style="background:var(--paleta-celeste)"></div><span class="muestra-nom">Celeste</span><span class="muestra-val">#C1D6FF</span></div>
+      <div class="muestra"><div class="muestra-color" style="background:var(--paleta-rosa)"></div><span class="muestra-nom">Rosa</span><span class="muestra-val">#FFD5FB</span></div>
+      <div class="muestra"><div class="muestra-color" style="background:var(--paleta-durazno)"></div><span class="muestra-nom">Durazno</span><span class="muestra-val">#FFE1D4</span></div>
+      <div class="muestra"><div class="muestra-color" style="background:var(--paleta-mostaza)"></div><span class="muestra-nom">Mostaza</span><span class="muestra-val">#C18D17</span></div>
+    </div>
+
+    <h3 class="tarjeta-tit" style="margin-top:var(--espacio-6)">Tokens del tema actual</h3>
+    <div class="grid g-6" id="tokens-color"></div>
+    <p class="nota">Los valores se leen en vivo desde el CSS: cambia el tema para ver los del otro.</p>
+  </section>
+
+  <!-- ============ TIPOGRAFÍA ============ -->
+  <section id="tipografia" aria-labelledby="t-tipo">
+    <h2 class="sec-tit" id="t-tipo">Tipografía</h2>
+    <p class="sec-sub">Plus Jakarta Sans. Montos con cifras tabulares (<code>tabular-nums</code>) para que las columnas se alineen.</p>
+    <div class="tarjeta">
+      <div class="tipo-fila"><span class="tipo-tok">--texto-monto · 40 · 700</span><span class="monto monto-hero">$200.000</span></div>
+      <div class="tipo-fila"><span class="tipo-tok">--texto-3xl · 32 · 700</span><span style="font-size:var(--texto-3xl);font-weight:var(--peso-fuerte)">Período 30 nov → 29 dic</span></div>
+      <div class="tipo-fila"><span class="tipo-tok">--texto-2xl · 24 · 700</span><span style="font-size:var(--texto-2xl);font-weight:var(--peso-fuerte)">Gastos del período</span></div>
+      <div class="tipo-fila"><span class="tipo-tok">--texto-xl · 20 · 700</span><span class="monto monto-xl">$1.200.000</span></div>
+      <div class="tipo-fila"><span class="tipo-tok">--texto-lg · 18 · 700</span><span style="font-size:var(--texto-lg);font-weight:var(--peso-fuerte)">Capacidad de ahorro</span></div>
+      <div class="tipo-fila"><span class="tipo-tok">--texto-base · 16 · 400</span><span>El disponible proyectado es lo que queda después de gastos, tarjeta y ahorro.</span></div>
+      <div class="tipo-fila"><span class="tipo-tok">--texto-sm · 14 · 600</span><span style="font-size:var(--texto-sm);font-weight:var(--peso-medio)">Etiqueta de campo · Botón</span></div>
+      <div class="tipo-fila"><span class="tipo-tok">--texto-xs · 12 · 400</span><span style="font-size:var(--texto-xs);color:var(--color-texto-suave)">Corte 19 nov · vence 5 dic</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ESPACIADO, RADIOS, SOMBRAS ============ -->
+  <section id="escalas" aria-labelledby="t-esc">
+    <h2 class="sec-tit" id="t-esc">Espaciado, radios y sombras</h2>
+    <p class="sec-sub">Base de 4 px. La profundidad se logra con escalones de superficie y bordes; las sombras son sutiles.</p>
+    <div class="grid g-3">
+      <div class="tarjeta">
+        <h3 class="tarjeta-tit">Espaciado</h3>
+        <div class="grid" style="gap:var(--espacio-2)">
+          <div class="escala"><span style="width:var(--espacio-7)">1 · 4</span><div class="escala-b" style="width:var(--espacio-1)"></div></div>
+          <div class="escala"><span style="width:var(--espacio-7)">2 · 8</span><div class="escala-b" style="width:var(--espacio-2)"></div></div>
+          <div class="escala"><span style="width:var(--espacio-7)">3 · 12</span><div class="escala-b" style="width:var(--espacio-3)"></div></div>
+          <div class="escala"><span style="width:var(--espacio-7)">4 · 16</span><div class="escala-b" style="width:var(--espacio-4)"></div></div>
+          <div class="escala"><span style="width:var(--espacio-7)">5 · 24</span><div class="escala-b" style="width:var(--espacio-5)"></div></div>
+          <div class="escala"><span style="width:var(--espacio-7)">6 · 32</span><div class="escala-b" style="width:var(--espacio-6)"></div></div>
+          <div class="escala"><span style="width:var(--espacio-7)">7 · 48</span><div class="escala-b" style="width:var(--espacio-7)"></div></div>
+          <div class="escala"><span style="width:var(--espacio-7)">8 · 64</span><div class="escala-b" style="width:var(--espacio-8)"></div></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3 class="tarjeta-tit">Radios</h3>
+        <div class="fila">
+          <div class="muestra"><div class="radio-m" style="border-radius:var(--radio-sm)"></div><span class="muestra-val">sm · 8 · botones</span></div>
+          <div class="muestra"><div class="radio-m" style="border-radius:var(--radio-md)"></div><span class="muestra-val">md · 12 · tarjetas</span></div>
+          <div class="muestra"><div class="radio-m" style="border-radius:var(--radio-lg)"></div><span class="muestra-val">lg · 16 · modales</span></div>
+          <div class="muestra"><div class="radio-m" style="border-radius:var(--radio-pill)"></div><span class="muestra-val">pill · chips</span></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3 class="tarjeta-tit">Sombras</h3>
+        <div class="fila" style="gap:var(--espacio-5)">
+          <div class="muestra"><div class="sombra-m" style="box-shadow:var(--sombra-1)"></div><span class="muestra-val">sombra-1 · tarjetas</span></div>
+          <div class="muestra"><div class="sombra-m" style="box-shadow:var(--sombra-2)"></div><span class="muestra-val">sombra-2 · modales</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESUMEN HU-03 ============ -->
+  <section id="resumen" aria-labelledby="t-res">
+    <h2 class="sec-tit" id="t-res">Monto y tarjetas de resumen</h2>
+    <p class="sec-sub">Pantalla principal (HU-03). El número manda: el disponible proyectado va primero y es lo más grande. Ejemplo de HU-03.</p>
+
+    <div class="tarjeta hero">
+      <div class="resumen">
+        <div class="resumen-cab"><span class="resumen-ico" aria-hidden="true"><svg class="icono"><use href="#i-objetivo"/></svg></span> Disponible proyectado · 30 nov → 29 dic</div>
+        <span class="monto monto-hero positivo">$200.000</span>
+        <span class="resumen-det">Sueldo − gastos − tarjeta − ahorro (RN-05)</span>
+      </div>
+      <span class="etiqueta"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-candado-abierto"/></svg> Período abierto</span>
+    </div>
+
+    <div class="grid g-3">
+      <div class="tarjeta resumen">
+        <div class="resumen-cab"><span class="resumen-ico" aria-hidden="true"><svg class="icono"><use href="#i-billetera"/></svg></span> Sueldo</div>
+        <span class="monto monto-xl">$1.200.000</span>
+        <span class="resumen-det">Pagado el 30 nov</span>
+      </div>
+      <div class="tarjeta resumen">
+        <div class="resumen-cab"><span class="resumen-ico" aria-hidden="true"><svg class="icono"><use href="#i-carro"/></svg></span> Total gastado</div>
+        <span class="monto monto-xl">$850.000</span>
+        <span class="resumen-det">Gastos $700.000 + tarjeta $150.000</span>
+      </div>
+      <div class="tarjeta resumen">
+        <div class="resumen-cab"><span class="resumen-ico" aria-hidden="true"><svg class="icono"><use href="#i-tarjeta"/></svg></span> Pago de tarjeta</div>
+        <span class="monto monto-xl">$150.000</span>
+        <span class="resumen-det">Noviembre · corte 19 nov · vence 5 dic</span>
+      </div>
+      <div class="tarjeta resumen">
+        <div class="resumen-cab"><span class="resumen-ico" aria-hidden="true"><svg class="icono"><use href="#i-tendencia"/></svg></span> Capacidad de ahorro</div>
+        <span class="monto monto-xl">$350.000</span>
+        <span class="resumen-det">Lo máximo que podrías ahorrar (RN-11)</span>
+      </div>
+      <div class="tarjeta resumen">
+        <div class="resumen-cab"><span class="resumen-ico" aria-hidden="true"><svg class="icono"><use href="#i-hucha"/></svg></span> Ahorro</div>
+        <span class="monto monto-xl positivo">$150.000</span>
+        <span class="resumen-det">Inversión $100.000 · APV $50.000</span>
+      </div>
+      <div class="tarjeta resumen" aria-label="Ejemplo de disponible negativo">
+        <div class="resumen-cab"><span class="resumen-ico" aria-hidden="true"><svg class="icono"><use href="#i-objetivo"/></svg></span> Disponible (ejemplo negativo)</div>
+        <span class="monto monto-xl negativo">−$45.000</span>
+        <span class="hero-faltante"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-alerta"/></svg> Faltan $45.000</span>
+      </div>
+    </div>
+
+    <h3 class="tarjeta-tit" style="margin-top:var(--espacio-6)">Estados del monto</h3>
+    <div class="fila" style="gap:var(--espacio-6)">
+      <div class="resumen"><span class="monto monto-xl">$1.200.000</span><span class="resumen-det">Normal</span></div>
+      <div class="resumen"><span class="monto monto-xl positivo">$200.000</span><span class="resumen-det">Positivo (disponible ≥ 0, ahorro)</span></div>
+      <div class="resumen"><span class="monto monto-xl negativo">−$45.000</span><span class="resumen-det">Negativo + texto “Faltan”</span></div>
+      <div class="resumen"><span class="monto monto-xl por-confirmar">$25.000</span><span class="etiqueta por-confirmar"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-reloj"/></svg> Por confirmar</span></div>
+    </div>
+  </section>
+
+  <!-- ============ BOTONES ============ -->
+  <section id="botones" aria-labelledby="t-bot">
+    <h2 class="sec-tit" id="t-bot">Botones</h2>
+    <p class="sec-sub">Una sola acción primaria por pantalla. Texto oscuro sobre naranja (6.6:1); el blanco no pasa AA.</p>
+    <div class="tarjeta">
+      <div class="estados">
+        <div class="estados-cab" aria-hidden="true"><span></span><span>Normal</span><span>Hover</span><span>Foco (teclado)</span><span>Deshabilitado</span><span>Enviando</span></div>
+        <div class="estado-fila"><span class="estado-var">Primario</span><div class="estado-celdas"><div class="estado-celda"><button class="btn btn-primario" type="button">Guardar gasto</button><span class="estado-cap">Normal</span></div><div class="estado-celda"><button class="btn btn-primario forzar-hover" type="button" tabindex="-1">Guardar gasto</button><span class="estado-cap">Hover</span></div><div class="estado-celda"><button class="btn btn-primario forzar-foco" type="button" tabindex="-1">Guardar gasto</button><span class="estado-cap">Foco (teclado)</span></div><div class="estado-celda"><button class="btn btn-primario" type="button" aria-disabled="true">Guardar gasto</button><span class="estado-cap">Deshabilitado</span></div><div class="estado-celda"><button class="btn btn-primario" type="button" aria-disabled="true"><span class="spinner" aria-hidden="true"></span> Guardando…</button><span class="estado-cap">Enviando</span></div></div></div>
+        <div class="estado-fila"><span class="estado-var">Secundario</span><div class="estado-celdas"><div class="estado-celda"><button class="btn btn-secundario" type="button">Cancelar</button><span class="estado-cap">Normal</span></div><div class="estado-celda"><button class="btn btn-secundario" style="background:var(--color-superficie-2)" type="button" tabindex="-1">Cancelar</button><span class="estado-cap">Hover</span></div><div class="estado-celda"><button class="btn btn-secundario forzar-foco" type="button" tabindex="-1">Cancelar</button><span class="estado-cap">Foco (teclado)</span></div><div class="estado-celda"><button class="btn btn-secundario" type="button" aria-disabled="true">Cancelar</button><span class="estado-cap">Deshabilitado</span></div></div></div>
+        <div class="estado-fila"><span class="estado-var">Fantasma</span><div class="estado-celdas"><div class="estado-celda"><button class="btn btn-fantasma" type="button">Ver detalle</button><span class="estado-cap">Normal</span></div><div class="estado-celda"><button class="btn btn-fantasma" style="color:var(--color-texto)" type="button" tabindex="-1">Ver detalle</button><span class="estado-cap">Hover</span></div><div class="estado-celda"><button class="btn btn-fantasma forzar-foco" type="button" tabindex="-1">Ver detalle</button><span class="estado-cap">Foco (teclado)</span></div><div class="estado-celda"><button class="btn btn-fantasma" type="button" aria-disabled="true">Ver detalle</button><span class="estado-cap">Deshabilitado</span></div></div></div>
+        <div class="estado-fila"><span class="estado-var">Peligro</span><div class="estado-celdas"><div class="estado-celda"><button class="btn btn-peligro" type="button"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-basura"/></svg> Eliminar</button><span class="estado-cap">Normal</span></div><div class="estado-celda"><button class="btn btn-peligro" style="background:var(--color-superficie-2)" type="button" tabindex="-1"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-basura"/></svg> Eliminar</button><span class="estado-cap">Hover</span></div><div class="estado-celda"><button class="btn btn-peligro forzar-foco" type="button" tabindex="-1"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-basura"/></svg> Eliminar</button><span class="estado-cap">Foco (teclado)</span></div><div class="estado-celda"><button class="btn btn-peligro" type="button" aria-disabled="true"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-basura"/></svg> Eliminar</button><span class="estado-cap">Deshabilitado</span></div></div></div>
+      </div>
+      <div class="fila" style="margin-top:var(--espacio-5)">
+        <button class="btn btn-primario btn-sm" type="button"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-mas"/></svg> Agregar</button>
+        <button class="btn btn-secundario btn-sm" type="button">Pequeño</button>
+        <button class="btn btn-icono" type="button" aria-label="Editar gasto"><svg class="icono" aria-hidden="true"><use href="#i-lapiz"/></svg></button>
+        <button class="btn btn-icono" type="button" aria-label="Menú"><svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+      <p class="nota">Los botones de las columnas hover y foco están forzados para mostrar el estado. En la app, el foco aparece solo con teclado (<code>:focus-visible</code>). Los botones de solo ícono llevan <code>aria-label</code>.</p>
+    </div>
+  </section>
+
+  <!-- ============ FORMULARIOS ============ -->
+  <section id="formularios" aria-labelledby="t-form">
+    <h2 class="sec-tit" id="t-form">Formularios</h2>
+    <p class="sec-sub">Label siempre visible. La ayuda y el error se unen al campo con <code>aria-describedby</code>. Los montos usan <code>inputmode="numeric"</code>.</p>
+    <div class="grid g-2">
+      <form class="tarjeta form" onsubmit="return false" novalidate aria-labelledby="t-gasto">
+        <h3 class="tarjeta-tit" id="t-gasto" style="margin:0">Nuevo gasto (HU-02)</h3>
+        <div class="campo">
+          <label for="g-monto">Monto <span class="req" aria-hidden="true">*</span></label>
+          <div class="input-monto"><input class="input" id="g-monto" inputmode="numeric" required aria-describedby="g-monto-ayuda" placeholder="0"></div>
+          <span class="ayuda" id="g-monto-ayuda">Pesos enteros, sin decimales.</span>
+        </div>
+        <div class="campo">
+          <label for="g-cat">Categoría <span class="req" aria-hidden="true">*</span></label>
+          <select class="select" id="g-cat" required>
+            <option>Servicios</option><option>Suscripciones</option><option selected>Comida</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="g-item">Ítem</label>
+          <input class="input" id="g-item" value="Supermercado">
+        </div>
+        <div class="campo">
+          <label for="g-fecha">Fecha <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="g-fecha" type="date" value="2026-12-06" required>
+        </div>
+        <fieldset class="campo">
+          <legend>Tipo</legend>
+          <div class="segmentado">
+            <label><input type="radio" name="tipo" value="fijo"><span>Fijo</span></label>
+            <label><input type="radio" name="tipo" value="variable" checked><span>Variable</span></label>
+          </div>
+        </fieldset>
+        <div class="form-acciones">
+          <button class="btn btn-secundario" type="button">Cancelar</button>
+          <button class="btn btn-primario" type="submit">Guardar gasto</button>
+        </div>
+      </form>
+
+      <form class="tarjeta form" onsubmit="return false" novalidate aria-labelledby="t-viv">
+        <h3 class="tarjeta-tit" id="t-viv" style="margin:0">Vivienda del período (HU-11)</h3>
+        <p class="ayuda" style="margin-top:calc(var(--espacio-2) * -1)">No se precarga: se reajusta cada 3 meses (P-06). Un campo en 0 no se registra.</p>
+        <div class="grid g-2" style="gap:var(--espacio-3)">
+          <div class="campo"><label for="v-arriendo">Arriendo</label><div class="input-monto"><input class="input" id="v-arriendo" inputmode="numeric" value="300.000"></div></div>
+          <div class="campo"><label for="v-gc-arriendo">GC arriendo</label><div class="input-monto"><input class="input" id="v-gc-arriendo" inputmode="numeric" value="50.000"></div></div>
+          <div class="campo"><label for="v-bodega">Bodega</label><div class="input-monto"><input class="input" id="v-bodega" inputmode="numeric" value="20.000"></div></div>
+          <div class="campo"><label for="v-gc-bodega">GC bodega</label><div class="input-monto"><input class="input" id="v-gc-bodega" inputmode="numeric" value="10.000"></div></div>
+        </div>
+        <div class="total-form"><span>Total vivienda</span><span class="monto monto-xl">$380.000</span></div>
+        <div class="form-acciones">
+          <button class="btn btn-secundario" type="button">Cancelar</button>
+          <button class="btn btn-primario" type="submit">Guardar vivienda</button>
+        </div>
+      </form>
+
+      <div class="tarjeta form">
+        <h3 class="tarjeta-tit" style="margin:0">Estados del campo de monto</h3>
+        <div class="campo">
+          <label for="e-normal">Normal</label>
+          <div class="input-monto"><input class="input" id="e-normal" inputmode="numeric" value="1.200.000"></div>
+        </div>
+        <div class="campo">
+          <label for="e-foco">Foco</label>
+          <div class="input-monto"><input class="input forzar-foco" id="e-foco" inputmode="numeric" value="150.000" tabindex="-1"></div>
+        </div>
+        <div class="campo">
+          <label for="e-error">Con error <span class="req" aria-hidden="true">*</span></label>
+          <div class="input-monto"><input class="input" id="e-error" inputmode="numeric" value="0" aria-invalid="true" aria-describedby="e-error-msg"></div>
+          <span class="error" id="e-error-msg"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-x-circulo"/></svg> El monto debe ser un entero mayor que 0.</span>
+        </div>
+        <div class="campo">
+          <label for="e-tarjeta">Tarjeta de noviembre (HU-10)</label>
+          <div class="input-monto"><input class="input" id="e-tarjeta" inputmode="numeric" value="124.777" aria-describedby="e-tarjeta-ayuda"></div>
+          <span class="ayuda" id="e-tarjeta-ayuda">Corte 19 nov · vence 5 dic · se resta del sueldo del 30 nov.</span>
+        </div>
+        <label class="check"><input type="checkbox" checked> Mostrar fijos por confirmar</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LISTA DE GASTOS ============ -->
+  <section id="gastos" aria-labelledby="t-gas">
+    <h2 class="sec-tit" id="t-gas">Fila de gasto</h2>
+    <p class="sec-sub">Un fijo “por confirmar” (HU-04) cuenta en la proyección con su monto sugerido. Se marca con un borde celeste, una etiqueta y un ícono.</p>
+    <div class="tarjeta lista">
+      <div class="gasto"><span class="gasto-ico" aria-hidden="true"><svg class="icono"><use href="#i-casa"/></svg></span><div><div class="gasto-nom">Arriendo</div><div class="gasto-meta">Vivienda · variable · 1 dic</div></div><span></span><span class="monto">$300.000</span></div>
+      <div class="gasto"><span class="gasto-ico" aria-hidden="true"><svg class="icono"><use href="#i-rayo"/></svg></span><div><div class="gasto-nom">Luz</div><div class="gasto-meta">Servicios · consumo · variable · 3 dic</div></div><span></span><span class="monto">$32.000</span></div>
+      <div class="gasto por-confirmar"><span class="gasto-ico" aria-hidden="true"><svg class="icono"><use href="#i-wifi"/></svg></span><div><div class="gasto-nom">Internet</div><div class="gasto-meta">Servicios · conectividad · fijo</div></div><span class="etiqueta por-confirmar"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-reloj"/></svg> Por confirmar</span><span class="monto por-confirmar">$25.000</span></div>
+      <div class="gasto por-confirmar"><span class="gasto-ico" aria-hidden="true"><svg class="icono"><use href="#i-play"/></svg></span><div><div class="gasto-nom">Netflix</div><div class="gasto-meta">Suscripciones · fijo</div></div><span class="etiqueta por-confirmar"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-reloj"/></svg> Por confirmar</span><span class="monto por-confirmar">$10.000</span></div>
+      <div class="gasto"><span class="gasto-ico" aria-hidden="true"><svg class="icono"><use href="#i-cubiertos"/></svg></span><div><div class="gasto-nom">Supermercado</div><div class="gasto-meta">Comida · personal · variable · 6 dic</div></div><span></span><span class="monto">$95.000</span></div>
+    </div>
+  </section>
+
+  <!-- ============ AVISOS Y MODAL ============ -->
+  <section id="avisos" aria-labelledby="t-av">
+    <h2 class="sec-tit" id="t-av">Avisos y modal</h2>
+    <p class="sec-sub">Cada aviso lleva ícono y texto, no solo color. El error usa el fondo granate y el texto rosa (9.8:1).</p>
+    <div class="grid g-2">
+      <div class="aviso pendiente" role="status"><span class="aviso-ico" aria-hidden="true"><svg class="icono"><use href="#i-tarjeta"/></svg></span><div class="aviso-cuerpo"><div class="aviso-tit">Tarjeta de noviembre: pendiente de ingresar</div><div class="aviso-txt">Mientras tanto cuenta como $0. Corte 19 nov · vence 5 dic (HU-10).</div></div><button class="btn btn-secundario btn-sm aviso-acc" type="button">Ingresar</button></div>
+      <div class="aviso alerta" role="status"><span class="aviso-ico" aria-hidden="true"><svg class="icono"><use href="#i-alerta"/></svg></span><div class="aviso-cuerpo"><div class="aviso-tit">La luz subió 28 % vs el período anterior</div><div class="aviso-txt">Alza de más de 20 % en un servicio de consumo (RN-10, HU-07).</div></div></div>
+      <div class="aviso exito" role="status"><span class="aviso-ico" aria-hidden="true"><svg class="icono"><use href="#i-check-circulo"/></svg></span><div class="aviso-cuerpo"><div class="aviso-tit">Gasto guardado</div><div class="aviso-txt">El disponible se recalculó.</div></div></div>
+      <div class="aviso error" role="alert"><span class="aviso-ico" aria-hidden="true"><svg class="icono"><use href="#i-x-circulo"/></svg></span><div class="aviso-cuerpo"><div class="aviso-tit">No se pudo guardar</div><div class="aviso-txt">Inténtalo de nuevo. Si sigue pasando, usa el código de referencia.</div></div></div>
+      <div class="aviso info" role="status"><span class="aviso-ico" aria-hidden="true"><svg class="icono"><use href="#i-candado"/></svg></span><div class="aviso-cuerpo"><div class="aviso-tit">Período cerrado · 31 oct → 29 nov</div><div class="aviso-txt">Solo lectura. Para corregir algo, reábrelo (RN-12).</div></div><button class="btn btn-secundario btn-sm aviso-acc" type="button" id="abrir-modal">Reabrir período</button></div>
+    </div>
+
+    <h3 class="tarjeta-tit" style="margin-top:var(--espacio-6)">Modal de confirmación (RN-12)</h3>
+    <div class="tarjeta fondo-overlay">
+      <div class="modal modal-estatico">
+        <div class="modal-ico" aria-hidden="true"><svg class="icono"><use href="#i-candado-abierto"/></svg></div>
+        <h3>¿Reabrir el período 31 oct → 29 nov?</h3>
+        <p>Podrás editar el sueldo, los gastos, la tarjeta y el ahorro de ese período. Recuerda cerrarlo de nuevo al terminar.</p>
+        <div class="form-acciones"><button class="btn btn-secundario" type="button">Cancelar</button><button class="btn btn-primario" type="button">Reabrir período</button></div>
+      </div>
+    </div>
+    <p class="nota">Vista estática. El botón “Reabrir período” del aviso abre el modal real (<code>&lt;dialog&gt;</code>), que se cierra con Esc.</p>
+
+    <dialog class="modal" id="modal" aria-labelledby="m-tit" aria-describedby="m-txt">
+      <div class="modal-ico" aria-hidden="true"><svg class="icono"><use href="#i-candado-abierto"/></svg></div>
+      <h3 id="m-tit">¿Reabrir el período 31 oct → 29 nov?</h3>
+      <p id="m-txt">Podrás editar el sueldo, los gastos, la tarjeta y el ahorro de ese período. Recuerda cerrarlo de nuevo al terminar.</p>
+      <form method="dialog" class="form-acciones">
+        <button class="btn btn-secundario" value="cancelar" autofocus>Cancelar</button>
+        <button class="btn btn-primario" value="reabrir">Reabrir período</button>
+      </form>
+    </dialog>
+  </section>
+
+  <!-- ============ GRÁFICOS ============ -->
+  <section id="graficos" aria-labelledby="t-gra">
+    <h2 class="sec-tit" id="t-gra">Gráficos</h2>
+    <p class="sec-sub">En la app se hacen con Recharts y los tokens <code>--grafico-*</code>. La leyenda con etiqueta es obligatoria porque el rosa y el durazno se parecen.</p>
+    <div class="grid g-2">
+      <div class="tarjeta">
+        <h3 class="tarjeta-tit">Gasto por categoría (HU-05)</h3>
+        <div class="barras">
+          <details class="desglose"><summary class="barra-fila"><span class="leyenda"><span class="punto" style="background:var(--grafico-1)"></span>Vivienda<svg class="icono icono-sm chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span><div class="barra-pista"><div class="barra-valor" style="width:100%;background:var(--grafico-1)"></div></div><span class="monto">$380.000</span></summary><ul class="desglose-lista" aria-label="Detalle de Vivienda"><li><span>Arriendo</span><span class="monto">$300.000</span></li><li><span>GC arriendo</span><span class="monto">$50.000</span></li><li><span>Bodega</span><span class="monto">$20.000</span></li><li><span>GC bodega</span><span class="monto">$10.000</span></li></ul></details>
+          <div class="barra-fila"><span class="leyenda"><span class="punto" style="background:var(--grafico-2)"></span>Servicios</span><div class="barra-pista"><div class="barra-valor" style="width:31.6%;background:var(--grafico-2)"></div></div><span class="monto">$120.000</span></div>
+          <div class="barra-fila"><span class="leyenda"><span class="punto" style="background:var(--grafico-3)"></span>Comida</span><div class="barra-pista"><div class="barra-valor" style="width:42.1%;background:var(--grafico-3)"></div></div><span class="monto">$160.000</span></div>
+          <div class="barra-fila"><span class="leyenda"><span class="punto" style="background:var(--grafico-4)"></span>Suscripciones</span><div class="barra-pista"><div class="barra-valor" style="width:10.5%;background:var(--grafico-4)"></div></div><span class="monto">$40.000</span></div>
+          <div class="barra-fila"><span class="leyenda"><span class="punto" style="background:var(--grafico-5)"></span>Tarjeta de crédito</span><div class="barra-pista"><div class="barra-valor" style="width:39.5%;background:var(--grafico-5)"></div></div><span class="monto">$150.000</span></div>
+        </div>
+        <p class="nota">Toca Vivienda para ver su detalle por ítem. Total gastado $850.000 = gastos $700.000 + tarjeta $150.000.</p>
+      </div>
+      <div class="tarjeta">
+        <h3 class="tarjeta-tit">Historial de tarjeta (HU-10)</h3>
+        <div class="columnas" role="group" aria-label="Pago de tarjeta por mes">
+          <div class="columna" tabindex="0" aria-label="Julio: $98.000" style="--alto-barra:61%"><span class="columna-val" aria-hidden="true">$98.000</span><div class="columna-b" style="height:var(--alto-barra)"></div></div>
+          <div class="columna" tabindex="0" aria-label="Agosto: $125.000" style="--alto-barra:78%"><span class="columna-val" aria-hidden="true">$125.000</span><div class="columna-b" style="height:var(--alto-barra)"></div></div>
+          <div class="columna" tabindex="0" aria-label="Septiembre: $88.000" style="--alto-barra:55%"><span class="columna-val" aria-hidden="true">$88.000</span><div class="columna-b" style="height:var(--alto-barra)"></div></div>
+          <div class="columna" tabindex="0" aria-label="Octubre: $144.000" style="--alto-barra:90%"><span class="columna-val" aria-hidden="true">$144.000</span><div class="columna-b" style="height:var(--alto-barra)"></div></div>
+          <div class="columna" tabindex="0" aria-label="Noviembre: $150.000" style="--alto-barra:94%"><span class="columna-val" aria-hidden="true">$150.000</span><div class="columna-b" style="height:var(--alto-barra)"></div></div>
+          <div class="columna" tabindex="0" aria-label="Diciembre: sin dato" style="--alto-barra:30%"><span class="columna-val" aria-hidden="true">Sin dato</span><div class="columna-b sin-dato" style="height:var(--alto-barra)"></div></div>
+        </div>
+        <div class="columnas-et"><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+        <p class="nota">Pasa el mouse, toca o enfoca con Tab una columna para ver su monto. Diciembre: sin dato. Un mes sin registro se muestra punteado y se nombra en texto, nunca como $0 silencioso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NAVEGACIÓN ============ -->
+  <section id="navegacion" aria-labelledby="t-nav">
+    <h2 class="sec-tit" id="t-nav">Navegación</h2>
+    <p class="sec-sub">Sobre 960 px, enlaces en la barra superior. Hasta 960 px (tablet y celular), botón de menú que abre un panel lateral (<code>&lt;dialog&gt;</code>): foco dentro del panel, Esc o clic fuera lo cierran y el foco vuelve al botón. Achica la ventana para probarlo en esta página.</p>
+    <div class="grid g-2">
+      <div class="panel panel-estatico">
+        <div class="panel-cab"><div class="marca"><span class="marca-logo" aria-hidden="true">GF</span> Giovanni Finance</div><button class="btn btn-icono" type="button" tabindex="-1" aria-label="Cerrar menú (ejemplo)"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <nav aria-label="Menú de la app (ejemplo)"><ul class="panel-lista"><li><a href="#navegacion" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-objetivo"/></svg>Inicio</a></li><li><a href="#navegacion"><svg class="icono" aria-hidden="true"><use href="#i-carro"/></svg>Gastos</a></li><li><a href="#navegacion"><svg class="icono" aria-hidden="true"><use href="#i-casa"/></svg>Vivienda</a></li><li><a href="#navegacion"><svg class="icono" aria-hidden="true"><use href="#i-tarjeta"/></svg>Tarjeta</a></li><li><a href="#navegacion"><svg class="icono" aria-hidden="true"><use href="#i-hucha"/></svg>Ahorro</a></li><li><a href="#navegacion"><svg class="icono" aria-hidden="true"><use href="#i-grafico"/></svg>Reportes</a></li></ul>
+        <hr class="panel-sep"><ul class="panel-lista"><li><a href="#navegacion"><svg class="icono" aria-hidden="true"><use href="#i-salir"/></svg>Salir</a></li></ul></nav>
+      </div>
+      <div class="tarjeta">
+        <h3 class="tarjeta-tit">Reglas</h3>
+        <ul class="nota" style="margin:0;padding-left:var(--espacio-4);display:grid;gap:var(--espacio-2);font-size:var(--texto-sm)">
+          <li>Ítems de la app: Inicio (HU-03), Gastos (HU-02), Vivienda (HU-11), Tarjeta (HU-10), Ahorro (HU-09), Reportes (HU-05). Salir va separado al final.</li>
+          <li>La página actual lleva <code>aria-current="page"</code>: fondo <code>--color-superficie-2</code> y una franja naranja a la izquierda.</li>
+          <li>El botón de menú lleva <code>aria-expanded</code>, <code>aria-controls</code> y <code>aria-label</code>.</li>
+          <li>Elegir un ítem cierra el panel. Si la ventana pasa de 960 px con el panel abierto, se cierra solo.</li>
+          <li>El panel entra deslizándose; con “reducir movimiento” aparece sin animación.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ÍCONOS ============ -->
+  <section id="iconos" aria-labelledby="t-ico">
+    <h2 class="sec-tit" id="t-ico">Íconos</h2>
+    <p class="sec-sub">Trazo lineal de 2 px y 20 px de tamaño (16 px en chips), del color del texto. Los decorativos llevan <code>aria-hidden</code>. Propuesta para la app: <code>lucide-react</code> (por confirmar).</p>
+    <div class="tarjeta iconos" id="iconos-grid"></div>
+  </section>
+</main>
+
+<script>
+  // Switch de tema: actualiza data-theme y guarda la cookie "tema" (1 año).
+  var html = document.documentElement, sw = document.getElementById('switch-tema');
+  function etiquetar() { sw.setAttribute('aria-label', html.dataset.theme === 'oscuro' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); }
+  sw.addEventListener('click', function () {
+    html.dataset.theme = html.dataset.theme === 'oscuro' ? 'claro' : 'oscuro';
+    document.cookie = 'tema=' + html.dataset.theme + '; max-age=31536000; path=/; samesite=lax';
+    etiquetar(); pintarTokens();
+  });
+  etiquetar();
+
+  // Menú lateral (≤ 960 px)
+  var menu = document.getElementById('menu'), abrirMenu = document.getElementById('abrir-menu');
+  abrirMenu.addEventListener('click', function () { menu.showModal(); abrirMenu.setAttribute('aria-expanded', 'true'); });
+  document.getElementById('cerrar-menu').addEventListener('click', function () { menu.close(); });
+  menu.addEventListener('close', function () { abrirMenu.setAttribute('aria-expanded', 'false'); abrirMenu.focus(); });
+  menu.addEventListener('click', function (e) {
+    var r = menu.getBoundingClientRect();
+    if (e.target.closest('a') || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) menu.close();
+  });
+  matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches && menu.open) menu.close(); });
+
+  // Modal real
+  var modal = document.getElementById('modal');
+  document.getElementById('abrir-modal').addEventListener('click', function () { modal.showModal(); });
+
+  // Muestras de tokens leídas en vivo
+  var TOKENS = ['color-fondo','color-superficie','color-superficie-2','color-borde','color-borde-control','color-texto','color-texto-suave','color-primario','color-primario-hover','color-enlace','color-foco','color-positivo','color-negativo','color-negativo-fondo','color-por-confirmar','color-pendiente','color-alerta','color-info'];
+  function pintarTokens() {
+    var cs = getComputedStyle(html), cont = document.getElementById('tokens-color');
+    cont.innerHTML = TOKENS.map(function (t) {
+      return '<div class="muestra"><div class="muestra-color" style="background:var(--' + t + ')"></div><span class="muestra-nom">--' + t + '</span><span class="muestra-val">' + cs.getPropertyValue('--' + t).trim() + '</span></div>';
+    }).join('');
+  }
+  pintarTokens();
+
+  // Grilla de íconos
+  var ICONOS = [['billetera','Sueldo'],['carro','Gastos'],['tarjeta','Tarjeta'],['hucha','Ahorro'],['tendencia','Capacidad'],['objetivo','Disponible'],['casa','Vivienda'],['rayo','Luz'],['wifi','Conectividad'],['play','Suscripciones'],['cubiertos','Comida'],['huella','Lucy'],['calendario','Período'],['reloj','Por confirmar'],['candado','Cerrado'],['candado-abierto','Reabrir'],['mas','Agregar'],['lapiz','Editar'],['basura','Eliminar'],['check-circulo','Éxito'],['x-circulo','Error'],['alerta','Alerta'],['info','Info'],['grafico','Reportes'],['menu','Menú'],['salir','Salir']];
+  document.getElementById('iconos-grid').innerHTML = ICONOS.map(function (i) {
+    return '<div class="icono-celda"><svg class="icono" aria-hidden="true"><use href="#i-' + i[0] + '"/></svg>' + i[1] + '</div>';
+  }).join('');
+</script>
+</body>
+</html>
