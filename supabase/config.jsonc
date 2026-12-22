@@ -253,7 +253,7 @@
 
     "email": {
       // Email y contraseña SOLO en este stack local, para el usuario_e2e de Playwright (P-14).
-      // En staging y producción este proveedor va desactivado: allí se entra solo con Google (E-11).
+      // En producción este proveedor va desactivado: allí se entra solo con Google (E-11, P-25).
       // Allow/disallow the email provider. When false, users can't sign up or sign in with email.
       // To block new signups only, set enable_signup = false under [auth] instead.
       "enabled": true,
