@@ -9,7 +9,7 @@ Fuente: `docs/03-logs-y-errores.md`.
 
 ## Cómo registrar
 - Usa **solo** `log(nivel, evento, datos)` de `lib/log.ts`. Nunca `console.log` suelto en código de producción.
-- `evento` con formato `cosa.accion` y de la lista oficial: `gasto.creado`, `gasto.editado`, `gasto.eliminado`, `gasto.error_guardar`, `periodo.abierto`, `periodo.fijos_precargados`, `ahorro.registrado`, `tarjeta.pago_registrado`, `validacion.fallida`, `servicio.alza_detectada`, `acceso.recurso_ajeno`, `sesion.iniciada`, `sesion.cerrada`, `sesion.acceso_denegado`.
+- `evento` con formato `cosa.accion` y de la lista oficial: `gasto.creado`, `gasto.editado`, `gasto.eliminado`, `gasto.error_guardar`, `periodo.abierto`, `periodo.fijos_precargados`, `ahorro.registrado`, `tarjeta.pago_registrado`, `validacion.fallida`, `servicio.alza_detectada`, `acceso.recurso_ajeno`, `sesion.iniciada`, `sesion.cerrada`, `sesion.acceso_denegado`, `periodo.cerrado`, `periodo.reabierto`, `periodo.edicion_bloqueada`.
 - Si necesitas un evento nuevo, agrégalo primero a `docs/03-logs-y-errores.md`.
 - Todo log lleva `requestId` (lo pone el middleware).
 

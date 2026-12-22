@@ -3,14 +3,15 @@
 App para proyectar, **antes del día de pago**, cuánto queda disponible, cuánto se ahorra (inversión + APV) y en qué se gasta. Un usuario hoy, diseñada para varios.
 
 ## Documentos fuente (leer antes de cambiar lógica)
-- `docs/01-requerimientos.md`: reglas de negocio RN-01 a RN-10 e historias HU-01 a HU-09
+- `docs/01-requerimientos.md`: reglas de negocio RN-01 a RN-12 e historias HU-01 a HU-11
 - `docs/02-plan-de-pruebas.md`: casos de prueba con IDs (U-xx, I-xx, E-xx, L-xx)
 - `docs/03-logs-y-errores.md`: formato de logs y manejo de errores
+- `docs/04-diagrama-flujo.md`: flujo principal de la app. Si cambia un requerimiento, actualiza el diagrama en el mismo PR
 
 Si el código y estos documentos no coinciden, **para y pregunta**. No inventes reglas.
 
 ## Stack
-Next.js (App Router, TypeScript) · Supabase (Postgres + Auth con Google + RLS) · Vercel · Vitest · Playwright · Zod · Sentry
+Next.js (App Router, TypeScript) · Supabase (Postgres + Auth con Google + RLS) · Vercel · Vitest · Playwright · Zod · Sentry · Recharts (gráficos) · CSS Modules · lucide-react
 
 ## Comandos
 ```
@@ -20,6 +21,7 @@ npx tsc --noEmit    # tipos
 npm test            # unitarias + integración (Vitest)
 npm run test:e2e    # Playwright
 npm run build       # build de producción
+start design/kit-ui.html   # ver el kit UI en el navegador (Windows; macOS: open, Linux: xdg-open)
 ```
 
 ## Estructura
@@ -30,6 +32,7 @@ lib/log.ts           # único punto de logging
 supabase/migrations/ # cambios de BD versionados
 tests/               # unit/, integration/, e2e/
 docs/                # requerimientos, plan de pruebas, logs
+design/              # línea gráfica: tokens, componentes, mockups
 ```
 
 ## Reglas que no se rompen
@@ -51,7 +54,10 @@ docs/                # requerimientos, plan de pruebas, logs
 6. Resume el diff: qué archivos tocaste y qué pruebas cubren el cambio.
 
 ## Skills del proyecto
-- `reglas-negocio-finanzas`: fórmulas y casos de RN-01 a RN-10
+- `reglas-negocio-finanzas`: fórmulas y casos de RN-01 a RN-12
 - `modelo-datos-y-rls`: tablas, migraciones y políticas
 - `testing`: cómo escribir y organizar pruebas
 - `logging-y-errores`: logs, errores y respuestas HTTP
+- `linea-grafica`: tokens y componentes de `design/`; leer antes de tocar cualquier pantalla
+- `commits-atomicos`: commits chicos de un solo propósito, formato de mensaje, ramas y PR; usar antes de cada commit
+- `revision-codigo`: revisa redundancia, llamadas dobles y buenas prácticas; solo informa, corrige con autorización
