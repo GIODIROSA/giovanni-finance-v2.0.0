@@ -110,6 +110,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | U-34 | 1.200.000 | gasto de 10.500,5 | 0 | 0 | error: solo enteros (RN-07) |
 | U-35 | 1.200.000 | 700.000 | no ingresado | 150.000 | 350.000 y aviso "pago de tarjeta pendiente de ingresar" |
 | U-36 | 1.200.000 | 700.000 | 150.000 | — | capacidad de ahorro **350.000** (RN-11) |
+| U-37 | pendiente (`null`) | 700.000 | 150.000 | 150.000 | disponible y capacidad = **pendiente**, sin `enRojo` (P-22) |
 
 ### RN-09 · Ahorro · `ahorroDelPeriodo(inversion, apv)`
 | ID | Inversión | APV | Esperado |
@@ -253,7 +254,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | RN-01, HU-01 | U-01 a U-08 |
 | RN-02, HU-02 | U-10 a U-13, U-25 |
 | RN-04, HU-10 | U-20 a U-24, U-26 a U-29, U-35, I-06, I-39, I-40 |
-| RN-05, RN-11, HU-03 | U-30 a U-36, E-01, E-03 |
+| RN-05, RN-11, HU-03 | U-30 a U-37, E-01, E-03 |
 | RN-07 | U-13, U-24, U-25, U-34 |
 | RN-08 | I-01 a I-07, I-23 a I-25, E-05 |
 | Login con Google y ambientes (P-14) | E-05, E-10, E-11 |

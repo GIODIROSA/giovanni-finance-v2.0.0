@@ -42,7 +42,8 @@ Fuente oficial: `docs/01-requerimientos.md`. Si algo aquí contradice ese docume
 ## RN-05 · Disponible · `disponibleProyectado(sueldo, gastos[], pagoTarjeta, ahorro)`
 - `sueldo − suma(gastos del período, incluidos los "por confirmar") − pagoTarjeta − ahorro.total`
 - Si el resultado es < 0 → `enRojo: true` y `faltante: |resultado|`.
-- Casos: U-30 a U-35.
+- Si `sueldo` es `null` (pendiente, P-22) → devuelve `pendiente` en vez de un número; lo mismo `capacidadDeAhorro`. Nunca tratarlo como 0.
+- Casos: U-30 a U-35, U-37.
 
 ## RN-11 · Capacidad de ahorro · `capacidadDeAhorro(sueldo, gastos[], pagoTarjeta)`
 - `sueldo − suma(gastos) − pagoTarjeta`. Ej.: 1.200.000 − 700.000 − 150.000 = 350.000. Caso U-36.

@@ -53,6 +53,7 @@ Como usuario, quiero ingresar mi sueldo del período para que la app calcule tod
 - **Dado** que el período es 30 nov → 29 dic, **cuando** ingreso $1.200.000, **entonces** queda como ingreso de ese período.
 - Si edito el sueldo, todos los cálculos del período se actualizan.
 - La app calcula sola las fechas del período según RN-01 (incluido febrero y fines de semana).
+- Un período nuevo nace con el sueldo **vacío**: la pantalla muestra "Sueldo pendiente de ingresar" y, mientras tanto, el disponible y la capacidad de ahorro aparecen como **pendientes** en vez de un número negativo (P-22).
 
 ### HU-02 · Ingresar gastos por formulario
 Como usuario, quiero ingresar cada gasto (monto, categoría, ítem, fecha, fijo/variable) para descontarlo del sueldo.
@@ -130,7 +131,7 @@ Como usuario, quiero anotar en un solo formulario cuánto pago de arriendo, GC a
 
 ## 7. Modelo de datos (borrador)
 ```
-periodos       (id, user_id, inicio, fin, sueldo, cerrado [bool, default false])
+periodos       (id, user_id, inicio, fin, sueldo [null = pendiente], cerrado [bool, default false])
                -- único por (user_id, inicio): no hay dos períodos iguales aunque abra la app en dos pestañas
                -- único por (id, user_id): lo usan las FK compuestas
 pagos_tarjeta  (id, user_id, periodo_id, mes, monto)   -- mes = primer día del mes del corte; único por (user_id, mes)
@@ -200,3 +201,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-19 | ¿Qué pasa si edito el mismo registro en dos pestañas? | MVP 1: gana la última escritura, sin aviso. Si molesta: `updated_at` + control optimista (2026-12-22) |
 | P-20 | ¿Catálogo de categorías en el código o en una tabla? | En el código (`lib/finanzas/categorias.ts`) para el MVP 1. Se quita la tabla `categorias` del modelo hasta que haya categorías personalizadas (2026-12-22) |
 | P-21 | ¿`pagos_tarjeta` guarda el período? | Sí: `periodo_id` con FK compuesta, calculado en el servidor con `periodoQueDescuentaTarjeta`. Así el trigger de RN-12 no recalcula fechas de pago ni feriados en SQL (2026-12-22) |
+| P-22 | ¿Con qué sueldo nace un período nuevo? | Vacío (`null`): la pantalla muestra "Sueldo pendiente de ingresar" y el disponible y la capacidad quedan pendientes hasta ingresarlo (2026-12-22) |

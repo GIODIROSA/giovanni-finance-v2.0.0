@@ -7,7 +7,7 @@ description: Modelo de datos de Giovanni Finance en Supabase y reglas de segurid
 
 ## Tablas
 ```
-periodos       (id uuid pk, user_id uuid, inicio date, fin date, sueldo int, cerrado boolean not null default false,
+periodos       (id uuid pk, user_id uuid, inicio date, fin date, sueldo int null, cerrado boolean not null default false,
                 unique (user_id, inicio),          -- no hay dos períodos iguales (dos pestañas)
                 unique (id, user_id),              -- destino de las FK compuestas
                 check (fin > inicio))
@@ -28,7 +28,7 @@ ahorros    (id uuid pk, user_id uuid, periodo_id uuid, destino text check in ('i
             foreign key (periodo_id, user_id) references periodos (id, user_id))
 ```
 - Sin tabla `categorias` en el MVP 1: el catálogo vive en `lib/finanzas/categorias.ts` (P-20). Zod valida categoría, grupo e ítem contra ese catálogo.
-- `monto` y `sueldo`: enteros con `check (>= 0)`; en `gastos`, `check (monto > 0)`.
+- `monto` y `sueldo`: enteros con `check (>= 0)`; en `gastos`, `check (monto > 0)`. `sueldo` admite `null` = pendiente de ingresar (P-22).
 - `user_id` con `default auth.uid()` y `not null`.
 - Índice en `user_id` en todas las tablas.
 
