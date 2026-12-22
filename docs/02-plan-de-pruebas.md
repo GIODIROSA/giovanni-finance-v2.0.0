@@ -23,20 +23,23 @@ Comprobar **cada regla de negocio (RN)** y **cada historia (HU)** del requerimie
 
 **Cobertura mínima:** 75 % en `lib/finanzas/` (la lógica de cálculo). El CI falla si baja.
 
-### Ambientes (P-14)
+### Ambientes (P-25)
 | Ambiente | Qué es | Datos | Para qué |
 |---|---|---|---|
 | **Stack local del CI** | Supabase (`supabase start`) + la app (`next build && next start`) dentro de GitHub Actions; se crea y se destruye en cada corrida | Solo de prueba | Integración y E2E de cada PR. Aplica todas las migraciones desde cero |
-| **Staging** | Proyecto Supabase aparte + preview de Vercel del PR | Solo de prueba | Revisar el cambio en el navegador antes del merge ("Revisado en el preview") |
-| **Producción** | Proyecto Supabase real + Vercel | Reales | Uso diario. Después del merge solo corre la prueba rápida |
+| **Local** | `npm run db:start` + `npm run dev` en el equipo | Solo de prueba | Revisar en el navegador un PR que trae una migración |
+| **Producción** | El único proyecto Supabase + Vercel (producción y preview del PR) | Reales | Uso diario y revisión en el preview de los PR sin migración. Después del merge corre la prueba rápida |
 
-El preview de Vercel **nunca** se conecta a producción: una migración aún no aplicada lo rompería y lo probado se mezclaría con los datos reales.
+No hay staging (P-25). El preview de Vercel usa la base de producción, por eso:
+- Un PR **con migración** no se revisa en el preview (la migración aún no está aplicada y lo rompería): se revisa en local.
+- En el preview no se crean datos de prueba: lo que se guarda ahí queda en la base real.
+- Las previews de Vercel quedan protegidas (solo la cuenta del dueño las abre).
 
 ### Login en las pruebas E2E
 Google no se puede automatizar en CI (pide la cuenta real, captcha y verificación en dos pasos). Por eso:
-- **En el stack local** se habilita además el login con **email y contraseña** (solo en `supabase/config.toml` local). Producción y staging siguen **solo con Google**.
+- **En el stack local** se habilita además el login con **email y contraseña** (solo en `supabase/config.toml` local). Producción sigue **solo con Google**.
 - `tests/e2e/global-setup.ts` crea `usuario_e2e` con la API de administración del stack local, inicia sesión y guarda la sesión en `tests/e2e/.auth/usuario.json` (en `.gitignore`). Las pruebas parten ya logueadas (`storageState`).
-- Las llaves del stack local son las públicas por defecto de Supabase local, no secretos. La `service_role` de staging o producción **nunca** se usa en las pruebas.
+- Las llaves del stack local son las públicas por defecto de Supabase local, no secretos. La `service_role` de producción **nunca** se usa en las pruebas.
 - Lo que sí se prueba de Google: que el botón lleva a la URL de autorización con `provider=google` (E-10), y que en producción el login con contraseña está desactivado (E-11).
 
 ## 3. Datos de prueba
@@ -281,7 +284,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 |---|---|---|
 | Al guardar (local) | Unitarias del archivo tocado | lo veo al instante |
 | En cada PR | Lint, tipos, unitarias, integración, cobertura, build y E2E contra el stack local del CI | el PR queda bloqueado |
-| En cada PR (manual) | Revisión en el preview de Vercel conectado a staging | no se hace merge |
+| En cada PR (manual) | Revisión en el preview de Vercel (o en local si el PR trae migración, P-25) | no se hace merge |
 | Después del merge | Prueba rápida en producción (E-05, E-11 y que la página carga) | rollback en Vercel |
 
 ## 10. Definición de "terminado" para cada funcionalidad
@@ -289,4 +292,4 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 - [ ] Pruebas en verde en CI
 - [ ] Cobertura de `lib/finanzas/` ≥ 75 %
 - [ ] Logs del flujo según `03-logs-y-errores.md`
-- [ ] Revisado en el preview (staging)
+- [ ] Revisado en el preview (o en local si trae migración)

@@ -32,7 +32,7 @@ Detalle en `docs/02-plan-de-pruebas.md` §2 (*Ambientes* y *Login en las pruebas
 - Login: email y contraseña habilitado **solo** en `supabase/config.toml` local. `tests/e2e/global-setup.ts` crea `usuario_e2e`, inicia sesión y guarda `tests/e2e/.auth/usuario.json` (`storageState`, en `.gitignore`). Los tests no hacen login por la pantalla.
 - Google solo se prueba hasta la redirección (E-10). Que producción no acepte contraseña lo verifica E-11 después del merge.
 - Nunca imprimas el `storageState`, cookies ni tokens en la salida de las pruebas ni en el CI.
-- No uses la `service_role` de staging ni de producción en pruebas. La del stack local es pública por diseño.
+- No uses la `service_role` de producción en pruebas. La del stack local es pública por diseño.
 
 ## Fechas en pruebas
 - Construye fechas **con zona horaria explícita** (America/Santiago). Nunca `new Date()` sin parámetros.

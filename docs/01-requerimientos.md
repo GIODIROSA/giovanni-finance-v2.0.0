@@ -156,7 +156,7 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 - Stack: Next.js + Supabase + Vercel + Recharts (gráficos).
 - Toda la lógica de cálculo (RN-01, RN-02, RN-05, RN-09, RN-10) en **funciones puras con tests**, separadas de la pantalla.
 - Pipeline: PR obligatorio, CI con lint + tipos + tests + build (ver nota *04 · Pipeline de ensayo*).
-- Ambientes: stack local en el CI, **staging** para el preview y producción (P-14). El login con contraseña existe solo en el stack local, para las pruebas; staging y producción usan solo Google.
+- Ambientes: stack local en el CI y **un solo proyecto Supabase** (producción), que también usa el preview de Vercel (P-25). El login con contraseña existe solo en el stack local, para las pruebas; producción usa solo Google.
 - Cobertura de tests ≥ 75 % en la lógica de cálculo (meta del roadmap). Detalle en `02-plan-de-pruebas.md`.
 - **Cada capa protege algo distinto** (ver tabla):
 
@@ -193,7 +193,7 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-11 | ¿Se puede editar un mes cerrado? | No. Período cerrado = solo lectura (RN-12), con opción "Reabrir período" con confirmación (2026-12-07) |
 | P-12 | ¿Migrar a AWS Amplify Gen 3? | No por ahora. Lanzado el 30 nov 2026, sin región en Sudamérica y con poco cómputo gratis. Se reevalúa cuando madure. Para mantener la puerta abierta: migraciones en SQL estándar y lógica en `lib/finanzas/` sin depender de Supabase (2026-12-09) |
 | P-13 | ¿El ahorro admite varios depósitos por destino en un período? | No. Un monto por destino por período (ej.: APV 50.000 e inversión 50.000); al corregirlo se reemplaza (2026-12-15) |
-| P-14 | ¿Dónde se prueba antes de producción? | Pruebas automáticas en un Supabase local dentro del CI. Para ver el preview de Vercel en el navegador, un proyecto Supabase de **staging** con datos de prueba, separado de producción. Se configura junto con el scaffold (2026-12-15) |
+| P-14 | ¿Dónde se prueba antes de producción? | Pruebas automáticas en un Supabase local dentro del CI. Para ver el preview de Vercel en el navegador, un proyecto Supabase de **staging** con datos de prueba, separado de producción. Se configura junto con el scaffold (2026-12-15). **Reemplazada por P-25** |
 | P-15 | ¿Cómo se ingresa Vivienda? | Formulario propio con 4 campos (arriendo, GC arriendo, bodega, GC bodega), sin precarga, que reemplaza los montos del período. HU-05 muestra el detalle por ítem (2026-12-15) |
 | P-16 | ¿Cómo se llaman las entregas? | **MVP 1**, **MVP 1.1** y **MVP 2** (antes v1, v1.1 y v2). "v2" queda solo como nombre del proyecto (2026-12-22) |
 | P-17 | ¿De dónde salen los feriados de Chile? | Lista en `lib/finanzas/feriados-cl.ts` con los años 2026 a 2028, sin API externa. Se revisa cada año contra el calendario oficial. `fechaDePago` la sigue recibiendo como parámetro (2026-12-22) |
@@ -204,3 +204,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-22 | ¿Con qué sueldo nace un período nuevo? | Vacío (`null`): la pantalla muestra "Sueldo pendiente de ingresar" y el disponible y la capacidad quedan pendientes hasta ingresarlo (2026-12-22) |
 | P-23 | ¿Tailwind o CSS Modules? | CSS Modules + tokens en `app/globals.css`, igual que el kit (2026-12-22) |
 | P-24 | ¿Librería de íconos? | `lucide-react` (2026-12-22) |
+| P-25 | ¿Staging aparte? | No. Un solo proyecto Supabase (São Paulo) para producción, que también usa el preview de Vercel. Las pruebas automáticas siguen en el stack local del CI. Un PR con migración se revisa en local (`npm run db:start` + `npm run dev`), no en el preview, y la migración se aplica al hacer merge a `main` (2026-12-22) |
