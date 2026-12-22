@@ -11,7 +11,7 @@ App para proyectar, **antes del día de pago**, cuánto queda disponible, cuánt
 Si el código y estos documentos no coinciden, **para y pregunta**. No inventes reglas.
 
 ## Stack
-Next.js (App Router, TypeScript) · Supabase (Postgres + Auth con Google + RLS) · Vercel · Vitest · Playwright · Zod · Sentry · Recharts (gráficos)
+Next.js (App Router, TypeScript) · Supabase (Postgres + Auth con Google + RLS) · Vercel · Vitest · Playwright · Zod · Sentry · Recharts (gráficos) · CSS Modules · lucide-react
 
 ## Comandos
 ```

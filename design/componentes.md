@@ -114,7 +114,7 @@ Fondo `--color-superficie`, borde 1px `--color-borde`, radio `--radio-md`, sombr
 
 ## Íconos
 - Trazo lineal de 2 px, tamaño 20 px (16 px en chips y botones pequeños), color `currentColor`.
-- Propuesta: `lucide-react` (**por confirmar** antes de instalarlo). El kit usa un sprite SVG propio con el mismo estilo.
+- Librería: `lucide-react` (confirmado, P-24), con `strokeWidth={2}` y `size` 20 o 16. El kit usa un sprite SVG propio con el mismo estilo.
 - Decorativo: `aria-hidden="true"`. Botón de solo ícono: `aria-label` obligatorio.
 
 ## Responsive

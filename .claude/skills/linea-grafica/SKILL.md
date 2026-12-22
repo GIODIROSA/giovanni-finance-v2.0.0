@@ -10,6 +10,7 @@ Fuente: `design/README.md`, `design/tokens.md`, `design/componentes.md`. Léelos
 ## Reglas duras
 1. **Solo tokens.** Nada de hex, `px`, tamaños de fuente ni radios sueltos en componentes. Usa `var(--token)`. Si falta un token, agrégalo primero a `design/tokens.md` (y a `app/globals.css`) en el mismo PR.
 1b. **Dos temas (oscuro y claro).** Todo color nuevo se define para ambos temas en `design/tokens.md` y en `app/globals.css` (`:root[data-theme="oscuro"]` / `"claro"`). Nunca condiciones de tema dentro de un componente: el componente solo usa `var(--token)`.
+1c. **CSS Modules, sin Tailwind** (P-23). Cada componente tiene su `Componente.module.css` que solo usa `var(--token)`. Íconos con `lucide-react` (P-24).
 2. **Token "por definir" = no se usa.** Si la pantalla necesita un valor que aún no existe, para y pregunta.
 3. **Contraste AA.** Texto 4.5:1; texto grande e interfaz 3:1. Anota la razón en `tokens.md`.
 4. **Estado sin depender del color.** Negativo, por confirmar, pendiente y alerta llevan también texto o ícono.

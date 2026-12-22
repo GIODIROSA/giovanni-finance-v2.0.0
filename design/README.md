@@ -35,4 +35,5 @@ Fuente única de la apariencia de la app. Antes de construir o cambiar una panta
 ## Reglas del material
 - Nada de montos reales en mockups ni capturas (regla 7 de `CLAUDE.md`).
 - Fuentes: se guarda el **nombre**, no los archivos. Se cargan con `next/font`. Fuentes comerciales no entran al repo.
+- Estilos con **CSS Modules** (`Componente.module.css`) sobre los tokens de `app/globals.css`, sin Tailwind (P-23).
 - Cuando exista el scaffold, los tokens pasan a variables CSS en `app/globals.css`. Este archivo y `globals.css` deben coincidir: si cambias uno, cambia el otro en el mismo PR.

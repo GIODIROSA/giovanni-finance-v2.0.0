@@ -202,3 +202,5 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-20 | ¿Catálogo de categorías en el código o en una tabla? | En el código (`lib/finanzas/categorias.ts`) para el MVP 1. Se quita la tabla `categorias` del modelo hasta que haya categorías personalizadas (2026-12-22) |
 | P-21 | ¿`pagos_tarjeta` guarda el período? | Sí: `periodo_id` con FK compuesta, calculado en el servidor con `periodoQueDescuentaTarjeta`. Así el trigger de RN-12 no recalcula fechas de pago ni feriados en SQL (2026-12-22) |
 | P-22 | ¿Con qué sueldo nace un período nuevo? | Vacío (`null`): la pantalla muestra "Sueldo pendiente de ingresar" y el disponible y la capacidad quedan pendientes hasta ingresarlo (2026-12-22) |
+| P-23 | ¿Tailwind o CSS Modules? | CSS Modules + tokens en `app/globals.css`, igual que el kit (2026-12-22) |
+| P-24 | ¿Librería de íconos? | `lucide-react` (2026-12-22) |
