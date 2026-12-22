@@ -21,7 +21,7 @@ Quiero saber **antes de que llegue mi sueldo** cuánto me va a quedar en el bols
 
 | Código | Regla | Estado |
 |---|---|---|
-| RN-01 | El sueldo llega el **día 30** de cada mes. En **febrero**, el **último día del mes** (28 o 29). Si ese día cae **sábado, domingo o feriado**, llega el **día hábil anterior**. | Validado |
+| RN-01 | El sueldo llega el **día 30** de cada mes. En **febrero**, el **último día del mes** (28 o 29). Si ese día cae **sábado, domingo o feriado**, llega el **día hábil anterior**. Los feriados de Chile salen de una lista en el código (P-17). | Validado |
 | RN-02 | El **período financiero** va de un día de pago al día anterior al siguiente pago (ej.: 30 nov → 29 dic). Todos los reportes "por mes" usan el período, no el mes calendario. | Validado |
 | RN-03 | Desde el **día 24** ya conozco el monto de casi todos los servicios y del arriendo. | Validado |
 | RN-04 | **Tarjeta de crédito: un monto por mes.** Cada mes tiene **un solo registro** con el monto a pagar, sin desglose, identificado por el mes del corte (ej.: *Noviembre: $130.000*). El corte es el **día 19** y el pago vence el **día 5 del mes siguiente**. El monto **se resta del sueldo que llega ese mismo mes** (es decir, del período que empieza ese día de pago). Cada registro queda como un **hito mensual** para ver el historial. La app no calcula ciclos ni compras pendientes, y las compras con tarjeta **no** se ingresan una por una como gastos (se contarían dos veces). | Validado 2026-12-02 |
@@ -192,3 +192,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-14 | ¿Dónde se prueba antes de producción? | Pruebas automáticas en un Supabase local dentro del CI. Para ver el preview de Vercel en el navegador, un proyecto Supabase de **staging** con datos de prueba, separado de producción. Se configura junto con el scaffold (2026-12-15) |
 | P-15 | ¿Cómo se ingresa Vivienda? | Formulario propio con 4 campos (arriendo, GC arriendo, bodega, GC bodega), sin precarga, que reemplaza los montos del período. HU-05 muestra el detalle por ítem (2026-12-15) |
 | P-16 | ¿Cómo se llaman las entregas? | **MVP 1**, **MVP 1.1** y **MVP 2** (antes v1, v1.1 y v2). "v2" queda solo como nombre del proyecto (2026-12-22) |
+| P-17 | ¿De dónde salen los feriados de Chile? | Lista en `lib/finanzas/feriados-cl.ts` con los años 2026 a 2028, sin API externa. Se revisa cada año contra el calendario oficial. `fechaDePago` la sigue recibiendo como parámetro (2026-12-22) |

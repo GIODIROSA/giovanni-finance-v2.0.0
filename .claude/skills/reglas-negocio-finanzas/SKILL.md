@@ -15,7 +15,8 @@ Fuente oficial: `docs/01-requerimientos.md`. Si algo aquí contradice ese docume
 ## RN-01 · Día de pago · `fechaDePago(anio, mes, feriados)`
 - Día 30; en febrero, el último día (28/29).
 - Si cae sábado, domingo o feriado → día hábil anterior (repetir hasta caer en día hábil).
-- Los feriados entran como parámetro (lista de fechas). No los hardcodees.
+- Los feriados entran como parámetro (lista de fechas). No los hardcodees dentro de `fechaDePago`.
+- En la app, la lista sale de `lib/finanzas/feriados-cl.ts` (2026 a 2028, sin API externa; se revisa cada año, P-17). Las pruebas de RN-01 usan un feriado de prueba.
 - Casos: U-01 a U-07 (ej.: ene 2027 → vie 29-01-2027; feb 2027 → vie 26-02-2027; feb 2028 → mar 29-02-2028).
 
 ## RN-02 · Período · `periodoDe(fecha)`

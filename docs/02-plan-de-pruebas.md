@@ -57,6 +57,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | U-05 | ago 2026 | **vie 28-08-2026** | El 30 cae domingo |
 | U-06 | mes cuyo día 30 está en la lista de feriados (feriado de prueba) | día hábil anterior | Feriado |
 | U-07 | feriado de prueba en viernes + 30 en sábado | jueves | Feriado + fin de semana juntos |
+| U-08 | `feriados-cl.ts` para el año en curso y el siguiente | ambos años tienen feriados cargados | Aviso para actualizar la lista cada año (P-17) |
 
 ### RN-02 · Período · `periodoDe(fecha)`
 | ID | Entrada | Esperado |
@@ -238,7 +239,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 ## 8. Matriz de trazabilidad (qué prueba cubre qué)
 | Requerimiento | Pruebas |
 |---|---|
-| RN-01, HU-01 | U-01 a U-07 |
+| RN-01, HU-01 | U-01 a U-08 |
 | RN-02, HU-02 | U-10 a U-13, U-25 |
 | RN-04, HU-10 | U-20 a U-24, U-26 a U-29, U-35, I-06 |
 | RN-05, RN-11, HU-03 | U-30 a U-36, E-01, E-03 |
