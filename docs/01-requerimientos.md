@@ -133,7 +133,8 @@ Como usuario, quiero anotar en un solo formulario cuánto pago de arriendo, GC a
 periodos       (id, user_id, inicio, fin, sueldo, cerrado [bool, default false])
                -- único por (user_id, inicio): no hay dos períodos iguales aunque abra la app en dos pestañas
                -- único por (id, user_id): lo usan las FK compuestas
-pagos_tarjeta  (id, user_id, mes, monto)   -- mes = primer día del mes del corte; único por (user_id, mes)
+pagos_tarjeta  (id, user_id, periodo_id, mes, monto)   -- mes = primer día del mes del corte; único por (user_id, mes)
+               -- periodo_id = período que descuenta ese mes (RN-04), lo calcula el servidor; FK (periodo_id, user_id) → periodos (id, user_id)
 gastos     (id, user_id, periodo_id, fecha, monto, categoria, grupo, item, tipo [fijo|variable], estado [confirmado|por_confirmar], idempotency_key, created_at)
                -- FK (periodo_id, user_id) → periodos (id, user_id)
                -- único por (user_id, periodo_id, item) solo cuando categoria = 'Vivienda' (índice parcial, HU-11)
@@ -198,3 +199,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-18 | ¿Qué pasa si pasan meses sin abrir la app? | Se crea solo el período actual (no los intermedios) y se cierran todos los anteriores abiertos. Un gasto con fecha en un período inexistente lo crea, cerrado si ya pasó (2026-12-22) |
 | P-19 | ¿Qué pasa si edito el mismo registro en dos pestañas? | MVP 1: gana la última escritura, sin aviso. Si molesta: `updated_at` + control optimista (2026-12-22) |
 | P-20 | ¿Catálogo de categorías en el código o en una tabla? | En el código (`lib/finanzas/categorias.ts`) para el MVP 1. Se quita la tabla `categorias` del modelo hasta que haya categorías personalizadas (2026-12-22) |
+| P-21 | ¿`pagos_tarjeta` guarda el período? | Sí: `periodo_id` con FK compuesta, calculado en el servidor con `periodoQueDescuentaTarjeta`. Así el trigger de RN-12 no recalcula fechas de pago ni feriados en SQL (2026-12-22) |

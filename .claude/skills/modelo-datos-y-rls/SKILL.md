@@ -11,8 +11,10 @@ periodos       (id uuid pk, user_id uuid, inicio date, fin date, sueldo int, cer
                 unique (user_id, inicio),          -- no hay dos períodos iguales (dos pestañas)
                 unique (id, user_id),              -- destino de las FK compuestas
                 check (fin > inicio))
-pagos_tarjeta  (id uuid pk, user_id uuid, mes date, monto int,
-                unique (user_id, mes))  -- mes = primer día del mes del corte; sin registro = 0
+pagos_tarjeta  (id uuid pk, user_id uuid, periodo_id uuid, mes date, monto int,
+                unique (user_id, mes),  -- mes = primer día del mes del corte; sin registro = 0
+                foreign key (periodo_id, user_id) references periodos (id, user_id))
+                -- periodo_id = periodoQueDescuentaTarjeta(mes), calculado en el servidor (P-21)
 gastos     (id uuid pk, user_id uuid, periodo_id uuid, fecha timestamptz, monto int,
             categoria text, grupo text, item text,
             tipo text check in ('fijo','variable'),
@@ -101,7 +103,7 @@ Postgres valida una FK **sin aplicar RLS**. Con `periodo_id uuid references peri
 - Se usa trigger (y no una política RLS) porque RLS bloquea en silencio (0 filas) y aquí queremos un error explícito.
 - **Concurrencia:** el trigger lee el período con bloqueo: `select cerrado from periodos where id = new.periodo_id and user_id = new.user_id for share`. `cerrar_periodo` hace `update periodos set cerrado = true`, que pide un bloqueo incompatible con `for share`: si entra un gasto mientras se cierra, uno espera al otro. Sin `for share` (en `read committed`), el gasto podría leer "abierto" justo antes del cierre y guardarse después.
   - Si un `update` mueve el gasto de período, bloquea **los dos** períodos en orden de `id` para no causar un deadlock.
-  - `pagos_tarjeta` no tiene `periodo_id`: el trigger busca y bloquea el período que descuenta ese mes (RN-04).
+  - `pagos_tarjeta` tiene `periodo_id` (P-21): el trigger bloquea ese período igual que en `gastos`, sin recalcular fechas de pago en SQL.
   - La FK por sí sola toma `for key share`, que **no** choca con el `update` de `cerrado`: por eso hace falta el `for share` explícito.
   - Pruebas: T-05 y T-06 (dos conexiones, transacciones explícitas, sin `sleep`).
 - Reabrir y volver a cerrar: funciones SQL `reabrir_periodo(id)` y `cerrar_periodo(id)` vía `rpc`; solo el dueño (RLS). Registran `periodo.reabierto` y `periodo.cerrado`.
