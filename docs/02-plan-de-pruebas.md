@@ -2,7 +2,7 @@
 proyecto: giovanni-finance
 version: 2.0.0
 documento: Plan de pruebas
-actualizado: 2026-12-15
+actualizado: 2026-12-22
 relacionado: 01-requerimientos.md, 03-logs-y-errores.md
 ---
 
@@ -202,9 +202,9 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | I-35 | Último período: hace 3 meses; se abre la app | se crea **solo** el período actual; los anteriores quedan cerrados (P-18) |
 | I-36 | Hay un período anterior **reabierto** y se abre el período nuevo | el reabierto también queda cerrado |
 | I-37 | Crear un gasto con fecha en un período pasado que no existe | se crea ese período **cerrado** y el gasto se rechaza con "Período cerrado" (RN-12) |
+| I-38 | Dos sesiones editan el mismo gasto: la 1 guarda 20.000 y después la 2 guarda 25.000 | queda 25.000, sin error (gana la última escritura, P-19) |
 | I-39 | `usuario_b` registra su tarjeta usando el `periodo_id` de A | rechazado por la FK compuesta (P-21) |
 | I-40 | Registrar la tarjeta de noviembre 2026 | `periodo_id` = período que empieza el 30-11-2026 (U-20) |
-| I-38 | Dos sesiones editan el mismo gasto: la 1 guarda 20.000 y después la 2 guarda 25.000 | queda 25.000, sin error (gana la última escritura, P-19) |
 
 ### Transacciones
 | ID | Caso | Esperado |

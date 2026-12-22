@@ -3,7 +3,7 @@ proyecto: giovanni-finance
 version: 2.0.0
 documento: Requerimientos
 estado: validado
-actualizado: 2026-12-15
+actualizado: 2026-12-22
 ---
 
 # Giovanni Finance v2 · Requerimientos
