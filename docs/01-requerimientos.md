@@ -123,10 +123,9 @@ Como usuario, quiero anotar en un solo formulario cuánto pago de arriendo, GC a
 - En un período cerrado no se puede guardar (RN-12).
 
 ## 6. Alcance
-**v1 (lo que construyo primero):** HU-01, HU-02, HU-03, HU-05, HU-09, HU-10, HU-11 y login con Google + RLS.
-**v1.1:** HU-04 (fijos precargados) y HU-08.
-**v2:** HU-06, HU-07 (comparativos y alertas de servicios).
-**MVP 2:** conteo de viajes de Uber del período y sus tarifas (ej.: 5 viajes y su total). La suscripción Uber One ya está en v1 como fijo (P-08).
+**MVP 1 (lo que construyo primero):** HU-01, HU-02, HU-03, HU-05, HU-09, HU-10, HU-11 y login con Google + RLS.
+**MVP 1.1:** HU-04 (fijos precargados) y HU-08.
+**MVP 2:** HU-06, HU-07 (comparativos y alertas de servicios) y el conteo de viajes de Uber del período y sus tarifas (ej.: 5 viajes y su total). La suscripción Uber One ya está en el MVP 1 como fijo (P-08).
 **Fuera de alcance por ahora:** cuotas de tarjeta, varias monedas, conexión con el banco o con el broker/APV, app móvil.
 
 ## 7. Modelo de datos (borrador)
@@ -184,7 +183,7 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-05 | ¿Cómo se define el ahorro? | Abierto por período, repartido en Inversión y APV |
 | P-06 | ¿Vivienda es fija o variable? | **Variable.** Arriendo, GC arriendo, bodega y GC bodega se reajustan cada 3 meses según la UF; se ingresan a mano cada período y no se precargan (2026-12-07) |
 | P-07 | ¿Fijo o variable por ítem? | Fijos: WOM, Entel, Netflix, HBO Max, Google One, YouTube Premium, Uber One. Se precargan y se pueden editar si sube el precio. Variables: luz, agua fría, agua caliente (2026-12-07; Uber One agregado el 2026-12-15) |
-| P-08 | ¿Uber One y Uber? | **Uber One** (suscripción) entra en v1 como fijo de Suscripciones. El **conteo de viajes de Uber y sus tarifas** del período queda para el MVP 2 (2026-12-15) |
+| P-08 | ¿Uber One y Uber? | **Uber One** (suscripción) entra en el MVP 1 como fijo de Suscripciones. El **conteo de viajes de Uber y sus tarifas** del período queda para el MVP 2 (2026-12-15) |
 | P-09 | ¿Librería de gráficos? | Recharts (2026-12-07) |
 | P-10 | ¿Tarjeta y Lucy son variables? | Sí. La tarjeta es variable pero sigue en `pagos_tarjeta` (RN-04), no en `gastos`, para no contarla dos veces. Comida de Lucy y veterinario son variables y muchos meses valen $0: ese mes no se registra nada (2026-12-07) |
 | P-11 | ¿Se puede editar un mes cerrado? | No. Período cerrado = solo lectura (RN-12), con opción "Reabrir período" con confirmación (2026-12-07) |
@@ -192,3 +191,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-13 | ¿El ahorro admite varios depósitos por destino en un período? | No. Un monto por destino por período (ej.: APV 50.000 e inversión 50.000); al corregirlo se reemplaza (2026-12-15) |
 | P-14 | ¿Dónde se prueba antes de producción? | Pruebas automáticas en un Supabase local dentro del CI. Para ver el preview de Vercel en el navegador, un proyecto Supabase de **staging** con datos de prueba, separado de producción. Se configura junto con el scaffold (2026-12-15) |
 | P-15 | ¿Cómo se ingresa Vivienda? | Formulario propio con 4 campos (arriendo, GC arriendo, bodega, GC bodega), sin precarga, que reemplaza los montos del período. HU-05 muestra el detalle por ítem (2026-12-15) |
+| P-16 | ¿Cómo se llaman las entregas? | **MVP 1**, **MVP 1.1** y **MVP 2** (antes v1, v1.1 y v2). "v2" queda solo como nombre del proyecto (2026-12-22) |

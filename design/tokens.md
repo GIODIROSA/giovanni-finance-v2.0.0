@@ -11,7 +11,7 @@ Valores únicos de la interfaz. En CSS se usan como `var(--nombre)`. Un valor "p
 Vista previa: `design/kit-ui.html` (ábrelo en el navegador). Su bloque de tokens es copia de este archivo: si cambias un valor, cámbialo en ambos.
 
 ## Temas
-- Dos temas desde v1: **oscuro** y **claro**. Cada token de color tiene un valor por tema.
+- Dos temas desde el MVP 1: **oscuro** y **claro**. Cada token de color tiene un valor por tema.
 - Se aplican con `data-theme` en `<html>`: `:root[data-theme="oscuro"] { … }` y `:root[data-theme="claro"] { … }`.
 - Tema inicial: el del sistema (`prefers-color-scheme`). Si la persona elige otro con el switch, se guarda en la cookie `tema` para que el servidor (Next.js) renderice el tema correcto sin parpadeo.
 - Base visual: estructura y modo oscuro inspirados en `referencias/`; colores de la paleta propia (`mockups/colors-web-finance-giodirosa-v2.0.0.jpg`). El acento es el **naranja** de la paleta.

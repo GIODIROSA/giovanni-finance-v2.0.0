@@ -19,7 +19,7 @@ flowchart TD
     L --> C
     B -- Sí --> C[Calcular período actual<br/>Día 30 o hábil anterior · RN-01, RN-02]
     C --> D{¿Existe el período?}
-    D -- No --> E[abrir_periodo · rpc<br/>Si ya existe, devuelve el mismo · unique user_id+inicio<br/>Cierra el anterior + precarga fijos en transacción · RN-12, HU-04 v1.1]
+    D -- No --> E[abrir_periodo · rpc<br/>Si ya existe, devuelve el mismo · unique user_id+inicio<br/>Cierra el anterior + precarga fijos en transacción · RN-12, HU-04 MVP 1.1]
     E --> P
     D -- Sí --> P[Pantalla principal<br/>Proyección del período · HU-03]
 

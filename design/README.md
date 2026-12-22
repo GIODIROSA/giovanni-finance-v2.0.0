@@ -15,7 +15,7 @@ Fuente única de la apariencia de la app. Antes de construir o cambiar una panta
 2. **Estados claros sin depender del color.** Negativo, por confirmar y pendiente llevan color **y** texto o ícono (accesibilidad).
 3. **Solo tokens.** Ningún color, tamaño, espaciado o radio suelto en el código. Si falta un valor, se agrega primero a `tokens.md`.
 4. **Contraste AA mínimo.** Texto normal 4.5:1; texto grande y componentes de interfaz 3:1.
-5. **Dos temas.** Oscuro y claro desde v1, con switch en la barra superior. Cada color se define para ambos temas en `tokens.md`.
+5. **Dos temas.** Oscuro y claro desde el MVP 1, con switch en la barra superior. Cada color se define para ambos temas en `tokens.md`.
 6. **Montos legibles.** Pesos chilenos enteros con separador de miles (`$1.200.000`), cifras tabulares para que las columnas se alineen.
 
 ## Ver el kit UI
