@@ -59,6 +59,7 @@ Postgres valida una FK **sin aplicar RLS**. Con `periodo_id uuid references peri
 | `gastos` de Vivienda | índice único parcial `(user_id, periodo_id, item) where categoria = 'Vivienda'` | `registrar_vivienda` vía `rpc`: upsert de los ítems con monto > 0 y `delete` de los que vienen en 0, en una transacción (HU-11) |
 | `gastos` | `(user_id, idempotency_key)` | un gasto puede repetirse de verdad (dos almuerzos de igual monto), por eso usa clave de idempotencia |
 - Pruebas: I-26 a I-29 e I-30 a I-34, T-07.
+- **Edición simultánea** del mismo registro (dos pestañas): en el MVP 1 gana la última escritura (P-19). No agregar `updated_at` ni control optimista sin decisión nueva. Prueba: I-38.
 
 ## Migraciones
 - Todo cambio de esquema es un archivo en `supabase/migrations/`. Nunca cambios a mano en el panel.

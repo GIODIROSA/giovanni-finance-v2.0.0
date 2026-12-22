@@ -171,6 +171,7 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
   | Validación en el server action + trigger en la BD | Cambios en un período cerrado (RN-12), incluso llamando a la API de Supabase directo |
 
 - **Transacciones solo donde hay varias escrituras:** abrir período + precargar fijos (HU-04) registrar ahorro en inversión + APV (HU-09) y registrar los 4 ítems de Vivienda (HU-11); los dos últimos reemplazan el monto si ya existe. Una escritura de una sola fila (crear un gasto) ya es atómica en Postgres y no necesita transacción.
+- **Edición simultánea** del mismo registro en dos pestañas: en el MVP 1 **gana la última escritura**, sin aviso (P-19). Si llega a molestar, se agrega `updated_at` con control optimista.
 - **Idempotencia:** cada formulario genera una clave única **al abrirse** (no al enviar) y la envía en un campo oculto. La tabla tiene `unique (user_id, idempotency_key)`: si llega dos veces, se guarda una sola.
 - Logs estructurados y seguimiento de errores, sin montos ni datos personales en los logs. Detalle en `03-logs-y-errores.md`.
 
@@ -195,3 +196,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-16 | ¿Cómo se llaman las entregas? | **MVP 1**, **MVP 1.1** y **MVP 2** (antes v1, v1.1 y v2). "v2" queda solo como nombre del proyecto (2026-12-22) |
 | P-17 | ¿De dónde salen los feriados de Chile? | Lista en `lib/finanzas/feriados-cl.ts` con los años 2026 a 2028, sin API externa. Se revisa cada año contra el calendario oficial. `fechaDePago` la sigue recibiendo como parámetro (2026-12-22) |
 | P-18 | ¿Qué pasa si pasan meses sin abrir la app? | Se crea solo el período actual (no los intermedios) y se cierran todos los anteriores abiertos. Un gasto con fecha en un período inexistente lo crea, cerrado si ya pasó (2026-12-22) |
+| P-19 | ¿Qué pasa si edito el mismo registro en dos pestañas? | MVP 1: gana la última escritura, sin aviso. Si molesta: `updated_at` + control optimista (2026-12-22) |

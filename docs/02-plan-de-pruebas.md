@@ -196,6 +196,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | I-35 | Último período: hace 3 meses; se abre la app | se crea **solo** el período actual; los anteriores quedan cerrados (P-18) |
 | I-36 | Hay un período anterior **reabierto** y se abre el período nuevo | el reabierto también queda cerrado |
 | I-37 | Crear un gasto con fecha en un período pasado que no existe | se crea ese período **cerrado** y el gasto se rechaza con "Período cerrado" (RN-12) |
+| I-38 | Dos sesiones editan el mismo gasto: la 1 guarda 20.000 y después la 2 guarda 25.000 | queda 25.000, sin error (gana la última escritura, P-19) |
 
 ### Transacciones
 | ID | Caso | Esperado |
@@ -255,6 +256,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | Idempotencia y RLS en escrituras | I-10 a I-12 |
 | Duplicados por concurrencia (dos pestañas, reintentos) | I-26 a I-29 |
 | Abrir período después de meses sin uso (P-18) | I-35 a I-37 |
+| Edición simultánea (P-19) | I-38 |
 | Transacciones (HU-04, HU-09) | T-01 a T-03 |
 | HU-04 | U-60 a U-62, U-67, U-68 |
 | HU-11 · Vivienda | U-60, U-80 a U-82, I-30 a I-34, T-07, E-13 |
