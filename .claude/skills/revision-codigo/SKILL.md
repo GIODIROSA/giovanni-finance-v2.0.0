@@ -13,7 +13,7 @@ Referencias: `CLAUDE.md` (reglas que no se rompen) y las skills `reglas-negocio-
 - Si no: los cambios sin commit + `git diff develop...HEAD`. Repo completo solo si se pide.
 
 ## Paso 1 — Herramientas (pistas, no veredictos)
-- `npm run lint` · `npx tsc --noEmit`
+- `npm run lint` · `npm run typecheck`
 - `npx jscpd --min-lines 6 --reporters console app lib` (duplicación)
 - `npx knip` (código, exports y dependencias sin uso)
 No agregar herramientas al package.json sin autorización. Si una falla, anotarlo y seguir.

@@ -37,7 +37,7 @@ No hay staging (P-25). El preview de Vercel usa la base de producción, por eso:
 
 ### Login en las pruebas E2E
 Google no se puede automatizar en CI (pide la cuenta real, captcha y verificación en dos pasos). Por eso:
-- **En el stack local** se habilita además el login con **email y contraseña** (solo en `supabase/config.toml` local). Producción sigue **solo con Google**.
+- **En el stack local** se habilita además el login con **email y contraseña** (solo en `supabase/config.jsonc` local). Producción sigue **solo con Google**.
 - `tests/e2e/global-setup.ts` crea `usuario_e2e` con la API de administración del stack local, inicia sesión y guarda la sesión en `tests/e2e/.auth/usuario.json` (en `.gitignore`). Las pruebas parten ya logueadas (`storageState`).
 - Las llaves del stack local son las públicas por defecto de Supabase local, no secretos. La `service_role` de producción **nunca** se usa en las pruebas.
 - Lo que sí se prueba de Google: que el botón lleva a la URL de autorización con `provider=google` (E-10), y que en producción el login con contraseña está desactivado (E-11).

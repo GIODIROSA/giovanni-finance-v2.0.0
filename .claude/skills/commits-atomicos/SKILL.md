@@ -10,7 +10,7 @@ Un commit **atómico** hace **una sola cosa** y deja el repo funcionando. Si hay
 ## Reglas
 1. **Un propósito por commit.** Una regla de negocio, una prueba con su código, un componente, una corrección. Nunca "varios cambios".
 2. **Chico.** Guía: ≤ ~150 líneas cambiadas sin contar binarios ni archivos generados (`package-lock.json`). Si pasa de eso, busca cómo dividirlo; si no se puede dividir sin romper, se acepta y se explica en el cuerpo del mensaje.
-3. **Cada commit queda verde.** Cuando haya código: `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en **cada** commit, no solo en el último. Por eso la prueba y el código que la hace pasar van **juntos** en el mismo commit (los tests se escriben primero, pero se commitean con su implementación).
+3. **Cada commit queda verde.** Cuando haya código: `npm run lint`, `npm run typecheck` y `npm test` pasan en **cada** commit, no solo en el último. Por eso la prueba y el código que la hace pasar van **juntos** en el mismo commit (los tests se escriben primero, pero se commitean con su implementación).
 4. **Lo que cambia junto, va junto.** Una RN nueva va con sus casos de prueba en el plan y con su línea en la skill que la cita. El diagrama de flujo va en el mismo PR (regla de `CLAUDE.md`), puede ser otro commit.
 5. **Nunca mezclar** formato o renombres masivos con cambios de lógica. Primero un commit `[refactor]` o `[chore]` solo de formato; después el cambio real.
 6. **Elegir líneas, no archivos.** Si un archivo tiene cambios de dos temas, se separan con `git add -p` (o se arma el staging por partes). Nunca `git add .` a ciegas.
