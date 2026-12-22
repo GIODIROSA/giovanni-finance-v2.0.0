@@ -44,5 +44,5 @@ Detalle en `docs/02-plan-de-pruebas.md` §2 (*Ambientes* y *Login en las pruebas
 - Cada bug corregido trae su **prueba de regresión** con un ID nuevo en el plan.
 
 ## Antes de dar algo por terminado
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` en verde
+- [ ] `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` en verde
 - [ ] Lista de IDs de prueba que cubren el cambio, en la descripción del PR
