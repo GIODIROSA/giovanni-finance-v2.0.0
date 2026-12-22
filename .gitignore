@@ -29,3 +29,10 @@ desktop.ini
 
 # Sesión de pruebas E2E (storageState)
 tests/e2e/.auth/
+
+# Next.js y TypeScript
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel CLI (proyecto vinculado)
+.vercel/
