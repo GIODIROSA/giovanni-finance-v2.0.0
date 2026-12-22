@@ -139,8 +139,8 @@ gastos     (id, user_id, periodo_id, fecha, monto, categoria, grupo, item, tipo 
                -- único por (user_id, periodo_id, item) solo cuando categoria = 'Vivienda' (índice parcial, HU-11)
 ahorros    (id, user_id, periodo_id, destino [inversion|apv], monto)
                -- único por (user_id, periodo_id, destino); FK (periodo_id, user_id) → periodos (id, user_id)
-categorias (id, user_id, nombre, grupo)
 ```
+Las categorías, grupos e ítems de §4 son un **catálogo fijo en el código** (`lib/finanzas/categorias.ts`), no una tabla (P-20).
 Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`. Índice en `user_id`.
 
 - **FK compuestas:** Postgres revisa las claves foráneas **sin pasar por RLS**. Con una FK simple, alguien podría colgar su gasto del `periodo_id` de otra persona. Por eso toda FK hacia una tabla con dueño incluye `user_id`.
@@ -197,3 +197,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-17 | ¿De dónde salen los feriados de Chile? | Lista en `lib/finanzas/feriados-cl.ts` con los años 2026 a 2028, sin API externa. Se revisa cada año contra el calendario oficial. `fechaDePago` la sigue recibiendo como parámetro (2026-12-22) |
 | P-18 | ¿Qué pasa si pasan meses sin abrir la app? | Se crea solo el período actual (no los intermedios) y se cierran todos los anteriores abiertos. Un gasto con fecha en un período inexistente lo crea, cerrado si ya pasó (2026-12-22) |
 | P-19 | ¿Qué pasa si edito el mismo registro en dos pestañas? | MVP 1: gana la última escritura, sin aviso. Si molesta: `updated_at` + control optimista (2026-12-22) |
+| P-20 | ¿Catálogo de categorías en el código o en una tabla? | En el código (`lib/finanzas/categorias.ts`) para el MVP 1. Se quita la tabla `categorias` del modelo hasta que haya categorías personalizadas (2026-12-22) |

@@ -24,8 +24,8 @@ gastos     (id uuid pk, user_id uuid, periodo_id uuid, fecha timestamptz, monto 
 ahorros    (id uuid pk, user_id uuid, periodo_id uuid, destino text check in ('inversion','apv'), monto int,
             unique (user_id, periodo_id, destino),  -- un monto por destino por período (P-13)
             foreign key (periodo_id, user_id) references periodos (id, user_id))
-categorias (id uuid pk, user_id uuid, nombre text, grupo text)
 ```
+- Sin tabla `categorias` en el MVP 1: el catálogo vive en `lib/finanzas/categorias.ts` (P-20). Zod valida categoría, grupo e ítem contra ese catálogo.
 - `monto` y `sueldo`: enteros con `check (>= 0)`; en `gastos`, `check (monto > 0)`.
 - `user_id` con `default auth.uid()` y `not null`.
 - Índice en `user_id` en todas las tablas.

@@ -59,6 +59,11 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | U-07 | feriado de prueba en viernes + 30 en sábado | jueves | Feriado + fin de semana juntos |
 | U-08 | `feriados-cl.ts` para el año en curso y el siguiente | ambos años tienen feriados cargados | Aviso para actualizar la lista cada año (P-17) |
 
+### Catálogo de categorías · `lib/finanzas/categorias.ts` (P-20)
+| ID | Caso | Esperado |
+|---|---|---|
+| U-09 | Gasto con categoría "Viajes" o ítem "Gas" (fuera del catálogo) | error de validación; no se guarda |
+
 ### RN-02 · Período · `periodoDe(fecha)`
 | ID | Entrada | Esperado |
 |---|---|---|
@@ -164,7 +169,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | I-03 | `usuario_b` pide un gasto de A por su ID | vacío → la API responde **404** |
 | I-04 | `usuario_b` intenta crear un gasto con `user_id` de A | rechazado (`with check`) |
 | I-05 | `usuario_b` intenta editar o borrar un gasto de A | 0 filas afectadas |
-| I-06 | Lo mismo de I-02 a I-05 en `periodos`, `pagos_tarjeta`, `ahorros` y `categorias` | igual: RLS en **todas** las tablas |
+| I-06 | Lo mismo de I-02 a I-05 en `periodos`, `pagos_tarjeta` y `ahorros` | igual: RLS en **todas** las tablas |
 | I-07 | Toda tabla del esquema tiene RLS activado | la prueba recorre las tablas y falla si una no lo tiene |
 | I-08 | Editar un gasto no borra ni cambia los demás | los otros gastos quedan iguales (el bug del simulacro P2) |
 | I-09 | Borrar un período | pide confirmación; no borra períodos de otros |
@@ -257,6 +262,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | Duplicados por concurrencia (dos pestañas, reintentos) | I-26 a I-29 |
 | Abrir período después de meses sin uso (P-18) | I-35 a I-37 |
 | Edición simultánea (P-19) | I-38 |
+| Catálogo de categorías (P-20) | U-09 |
 | Transacciones (HU-04, HU-09) | T-01 a T-03 |
 | HU-04 | U-60 a U-62, U-67, U-68 |
 | HU-11 · Vivienda | U-60, U-80 a U-82, I-30 a I-34, T-07, E-13 |

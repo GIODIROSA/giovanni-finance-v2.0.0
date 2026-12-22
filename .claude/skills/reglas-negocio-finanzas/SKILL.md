@@ -77,6 +77,8 @@ Fuente oficial: `docs/01-requerimientos.md`. Si algo aquí contradice ese docume
 - Casos: U-14 a U-19 (unitarias); I-13 a I-22, T-04 a T-06, E-06 a E-09, L-05, L-06 (resto).
 
 ## Categorías (RN-06)
+Catálogo fijo en `lib/finanzas/categorias.ts` (P-20); no hay tabla de categorías. Un gasto con categoría o ítem fuera del catálogo es un error de validación (U-09).
+
 | Categoría | Grupo | Ítems |
 |---|---|---|
 | Vivienda | — | Arriendo, GC arriendo, bodega, GC bodega |
