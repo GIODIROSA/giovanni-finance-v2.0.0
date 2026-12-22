@@ -145,7 +145,8 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 
 - **FK compuestas:** Postgres revisa las claves foráneas **sin pasar por RLS**. Con una FK simple, alguien podría colgar su gasto del `periodo_id` de otra persona. Por eso toda FK hacia una tabla con dueño incluye `user_id`.
 - **Bloqueo al cerrar:** el trigger que protege los períodos cerrados (RN-12) lee el período con `for share`. Así, si se cierra un período mientras entra un gasto, uno espera al otro y el gasto no se cuela después del cierre.
-- **Abrir período** es la función SQL `abrir_periodo` (vía `rpc`): si el período ya existe, devuelve el existente en vez de crear otro.
+- **Abrir período** es la función SQL `abrir_periodo` (vía `rpc`): si el período ya existe, devuelve el existente en vez de crear otro. Crea **solo el período actual**, aunque hayan pasado meses sin abrir la app, y cierra **todos** los anteriores abiertos, incluido uno reabierto (P-18).
+- Un gasto con fecha en un período que no existe crea ese período; si ya pasó, nace **cerrado** y para cargar el gasto hay que reabrirlo (RN-12).
 - **Registrar vivienda** es la función SQL `registrar_vivienda` (vía `rpc`): crea, reemplaza o elimina los 4 ítems de Vivienda del período en una transacción (HU-11).
 - **Registrar ahorro** es la función SQL `registrar_ahorro` (vía `rpc`): guarda o reemplaza las dos filas (inversión y APV) en una transacción.
 
@@ -193,3 +194,4 @@ Todas las tablas con `user_id`, RLS activado y política `user_id = auth.uid()`.
 | P-15 | ¿Cómo se ingresa Vivienda? | Formulario propio con 4 campos (arriendo, GC arriendo, bodega, GC bodega), sin precarga, que reemplaza los montos del período. HU-05 muestra el detalle por ítem (2026-12-15) |
 | P-16 | ¿Cómo se llaman las entregas? | **MVP 1**, **MVP 1.1** y **MVP 2** (antes v1, v1.1 y v2). "v2" queda solo como nombre del proyecto (2026-12-22) |
 | P-17 | ¿De dónde salen los feriados de Chile? | Lista en `lib/finanzas/feriados-cl.ts` con los años 2026 a 2028, sin API externa. Se revisa cada año contra el calendario oficial. `fechaDePago` la sigue recibiendo como parámetro (2026-12-22) |
+| P-18 | ¿Qué pasa si pasan meses sin abrir la app? | Se crea solo el período actual (no los intermedios) y se cierran todos los anteriores abiertos. Un gasto con fecha en un período inexistente lo crea, cerrado si ya pasó (2026-12-22) |

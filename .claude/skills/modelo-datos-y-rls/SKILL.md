@@ -53,7 +53,7 @@ Postgres valida una FK **sin aplicar RLS**. Con `periodo_id uuid references peri
 ## Duplicados: `unique` natural antes que idempotencia
 | Tabla | `unique` | Cómo se escribe |
 |---|---|---|
-| `periodos` | `(user_id, inicio)` | `abrir_periodo` vía `rpc` con `insert … on conflict (user_id, inicio) do nothing`; si no insertó, devuelve el existente |
+| `periodos` | `(user_id, inicio)` | `abrir_periodo` vía `rpc` con `insert … on conflict (user_id, inicio) do nothing`; si no insertó, devuelve el existente. Crea solo el período actual y cierra **todos** los anteriores abiertos (P-18) |
 | `ahorros` | `(user_id, periodo_id, destino)` | `registrar_ahorro` vía `rpc` con `insert … on conflict … do update set monto = excluded.monto` (reemplaza) |
 | `pagos_tarjeta` | `(user_id, mes)` | upsert (HU-10) |
 | `gastos` de Vivienda | índice único parcial `(user_id, periodo_id, item) where categoria = 'Vivienda'` | `registrar_vivienda` vía `rpc`: upsert de los ítems con monto > 0 y `delete` de los que vienen en 0, en una transacción (HU-11) |

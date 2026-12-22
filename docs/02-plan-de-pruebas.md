@@ -193,6 +193,9 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | I-32 | Guardar Vivienda con bodega en 0 cuando antes tenía 20.000 | la fila de bodega se elimina; quedan 3 |
 | I-33 | `registrar_vivienda` en un período cerrado | error "Período cerrado"; ningún ítem cambia (RN-12) |
 | I-34 | Insertar directo en la API un segundo "Arriendo" de Vivienda en el mismo período | rechazado por el índice único parcial |
+| I-35 | Último período: hace 3 meses; se abre la app | se crea **solo** el período actual; los anteriores quedan cerrados (P-18) |
+| I-36 | Hay un período anterior **reabierto** y se abre el período nuevo | el reabierto también queda cerrado |
+| I-37 | Crear un gasto con fecha en un período pasado que no existe | se crea ese período **cerrado** y el gasto se rechaza con "Período cerrado" (RN-12) |
 
 ### Transacciones
 | ID | Caso | Esperado |
@@ -251,6 +254,7 @@ Google no se puede automatizar en CI (pide la cuenta real, captcha y verificaci�
 | RN-06, RN-10, HU-05, HU-07, HU-08 | U-50 a U-59, U-63 a U-66, U-80, U-81, E-04, E-13 |
 | Idempotencia y RLS en escrituras | I-10 a I-12 |
 | Duplicados por concurrencia (dos pestañas, reintentos) | I-26 a I-29 |
+| Abrir período después de meses sin uso (P-18) | I-35 a I-37 |
 | Transacciones (HU-04, HU-09) | T-01 a T-03 |
 | HU-04 | U-60 a U-62, U-67, U-68 |
 | HU-11 · Vivienda | U-60, U-80 a U-82, I-30 a I-34, T-07, E-13 |
