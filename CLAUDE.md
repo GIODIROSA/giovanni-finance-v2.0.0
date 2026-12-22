@@ -17,10 +17,12 @@ Next.js (App Router, TypeScript) · Supabase (Postgres + Auth con Google + RLS) 
 ```
 npm run dev         # desarrollo local
 npm run lint        # lint
-npx tsc --noEmit    # tipos
+npm run typecheck   # tipos (next typegen + tsc --noEmit)
 npm test            # unitarias + integración (Vitest)
-npm run test:e2e    # Playwright
+npm run test:coverage  # lo mismo con cobertura (umbral 75 % en lib/finanzas/)
+npm run test:e2e    # Playwright (levanta next start en el puerto 3100; antes: npm run build)
 npm run build       # build de producción
+npm run db:start    # Supabase local (requiere Docker); db:stop, db:reset
 start design/kit-ui.html   # ver el kit UI en el navegador (Windows; macOS: open, Linux: xdg-open)
 ```
 

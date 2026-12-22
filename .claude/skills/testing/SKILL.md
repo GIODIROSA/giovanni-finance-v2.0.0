@@ -29,7 +29,7 @@ Fuente: `docs/02-plan-de-pruebas.md`. Cada prueba lleva el **ID del plan** en su
 ## E2E: ambientes y login
 Detalle en `docs/02-plan-de-pruebas.md` §2 (*Ambientes* y *Login en las pruebas E2E*).
 - El CI corre integración y E2E contra el **stack local** (`supabase start` + `next start`). Nunca contra producción.
-- Login: email y contraseña habilitado **solo** en `supabase/config.toml` local. `tests/e2e/global-setup.ts` crea `usuario_e2e`, inicia sesión y guarda `tests/e2e/.auth/usuario.json` (`storageState`, en `.gitignore`). Los tests no hacen login por la pantalla.
+- Login: email y contraseña habilitado **solo** en `supabase/config.jsonc` local. `tests/e2e/global-setup.ts` crea `usuario_e2e`, inicia sesión y guarda `tests/e2e/.auth/usuario.json` (`storageState`, en `.gitignore`). Los tests no hacen login por la pantalla.
 - Google solo se prueba hasta la redirección (E-10). Que producción no acepte contraseña lo verifica E-11 después del merge.
 - Nunca imprimas el `storageState`, cookies ni tokens en la salida de las pruebas ni en el CI.
 - No uses la `service_role` de producción en pruebas. La del stack local es pública por diseño.
@@ -44,5 +44,5 @@ Detalle en `docs/02-plan-de-pruebas.md` §2 (*Ambientes* y *Login en las pruebas
 - Cada bug corregido trae su **prueba de regresión** con un ID nuevo en el plan.
 
 ## Antes de dar algo por terminado
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` en verde
+- [ ] `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` en verde
 - [ ] Lista de IDs de prueba que cubren el cambio, en la descripción del PR
